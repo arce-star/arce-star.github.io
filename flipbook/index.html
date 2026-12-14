@@ -86,9 +86,26 @@ p{line-height:1.55}
 
 @media(max-width:700px){#stage{width:min(76vw,70vh)}}
 @media(max-height:560px){#stage{width:min(62vw,62vh)}}
+
+#stage{width:min(60vw,66vh,610px)}
+#stage:before{inset:94% -9% -6% -9%;background:#69583729}
+#stage .card{box-shadow:0 .3cqw 1cqw #51473236,0 0 0 .1cqw #5e523a29}
+#stack .card{background:#faf8f1}
+#summary{display:flex;gap:18px;align-items:center;margin-top:clamp(34px,7vh,65px);font-size:14px;color:#595e53}
+#marks{display:flex;gap:4px}
+#marks i{height:7px;width:clamp(10px,2vw,20px);border-radius:3px;background:#d8d3c7}
+#marks .done{background:#91ae9e}
+#marks .here{background:#326b55;transform:scaleY(1.65)}
+nav{margin-top:16px;gap:13px}
+#count{letter-spacing:1px;font-variant-numeric:tabular-nums}
+button:disabled{opacity:.32;cursor:default}
+@media(max-width:700px){#stage{width:min(66vw,64vh)}#summary{gap:12px;font-size:13px}article p{font-size:3.45cqw}.author{font-size:3.45cqw}}
+@media(max-height:560px){#stage{width:min(60vw,54vh)}#summary{margin-top:20px}nav{margin-top:6px}}
+article{right:6cqw}article>div:last-child{width:41cqw}section{width:auto;left:6cqw;right:6cqw}
 </style>
 <a class="exit" href="https://arce-star.github.io/"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回主页</a><main>
 <div id="stage" aria-label="点击左侧或右侧翻页，也可以左右滑动"><div id="stack"></div><div id="sheet"></div></div>
+<div id="summary"><span id="passed"></span><div id="marks"></div><span id="left"></span></div>
 <nav>
 <button id="prev" title="上一页（←）"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div id="count"></div>
@@ -124,11 +141,11 @@ function panel(parent,cls){
 // Every visible edge uses the same horizontal track, including the two split cards.
 stack.setAttribute('aria-hidden','true');
 const rail=[];
-for(let depth=4;depth>=1;depth--)for(const side of [-1,1]){
+for(let depth=n-1;depth>=1;depth--)for(const side of [-1,1]){
  const el=panel(stack,side>0?'half right':'half');
  rail.push({el,side,depth});
 }
-const stride=32;
+const stride=5.2;
 function slide(el,side,position){
  const offset=(side>0?-140:40)+position*stride;
  el.firstElementChild.style.transform='translate3d('+offset+'%,0,0)';
@@ -143,56 +160,73 @@ function prepare(s){
  halves.forEach((el,i)=>{
  const side=[-s,s,s,-s][i];
  el.classList.toggle('right',side>0);
- el.setBook(index+(i%2)*s);
+ const id=index+(i%2)*s;
+ el.hidden=id<0||id>=n;
+ if(!el.hidden)el.setBook(id);
  pose(el,side,0);
  });
 
- for(const {el,side,depth} of rail)el.setBook(index+side*(depth+(side===s?1:0)));
+ for(const {el,side,depth} of rail){
+   const id=index+side*(depth+(side===s?1:0));
+   el.hidden=id<0||id>=n;
+   if(!el.hidden)el.setBook(id);
+ }
  paint(0)
 }
 function paint(t){
  progress=t;
+ const shift=(index+dir*t-(n-1)/2)*stride*(innerWidth<=700?.72:.48);
+ stack.style.transform=sheet.style.transform='translate3d('+shift+'%,0,0)';
  // Clip at the common fold while the cover, text and outside edges travel together.
  slide(old,-dir,-dir*t);
  slide(front,dir,-dir*t);
  slide(fresh,dir,dir*(1-t));
  slide(back,-dir,dir*(1-t));
  for(const {el,side,depth} of rail){
+   if(el.hidden)continue;
    const x=depth+(side===dir?1-t:t);
    slide(el,side,side*x);
-   el.style.opacity=Math.max(0,Math.min(1,(3.1-x)*1.5));
+   el.style.setProperty("--shade",.06+Math.min(7,x)*.012);
  }
  front.style.visibility=t<.5?"visible":"hidden";back.style.visibility=t>=.5?"visible":"hidden";const a=180*Math.max(0,Math.min(1,(t-.12)/.76));
  pose(front,dir,a);pose(back,-dir,180-a);
  const shadow=Math.sin(a*Math.PI/180);
  front.style.setProperty('--shade',shadow*.24);
  back.style.setProperty('--shade',shadow*.24);
- old.style.setProperty('--shade',t*.085);
- fresh.style.setProperty('--shade',(1-t)*.085);
+ old.style.setProperty('--shade',t*.072);
+ fresh.style.setProperty('--shade',(1-t)*.072);
 }
-function label(){
- $('count').innerHTML=String(index+1).padStart(2,'0')+' <span>/ '+String(n).padStart(2,'0')+'</span>';
+let shown=-1;
+function label(current=index){
+ if(current===shown)return;
+ shown=current;
+ $('count').textContent='第 '+(current+1)+' / '+n+' 本';
+ $('passed').textContent='已翻过 '+current+' 本';
+ $('left').textContent='还剩 '+(n-current-1)+' 本';
+ $('marks').innerHTML=books.map((_,i)=>'<i class="'+(i<current?'done':i===current?'here':'')+'"></i>').join('');
+ $('prev').disabled=current===0;
+ $('next').disabled=current===n-1;
 }
 let position=0,origin=0;
 function schedule(delay=2700){
  clearTimeout(timer);
- if(auto&&!animating&&!drag)timer=setTimeout(()=>{origin=index;position=0;settle(3)},delay);
+ if(auto&&!animating&&!drag)timer=setTimeout(()=>{origin=index;position=0;settle(Math.min(3,n-1-index))},delay);
 }
 // One continuous distance drives the entire fling. Crossing a book boundary
 // recycles the offscreen cards without restarting the easing curve.
 function seek(value){
- position=value;
+ value=Math.max(-origin,Math.min(n-1-origin,value));position=value;
  const s=value<0?-1:1,dist=Math.abs(value),whole=Math.floor(dist);
  const next=wrap(origin+s*whole);
  if(index!==next||dir!==s){index=next;prepare(s)}
  paint(dist-whole);
  const current=wrap(origin+s*Math.round(dist));
- $('count').firstChild.nodeValue=String(current+1).padStart(2,'0')+' ';
+ label(current);
 }
 function settle(end,release=false){
  animating=true;
  const from=position,start=performance.now(),distance=Math.abs(end-from);
- const duration=reduced?1:distance>1.01?920:Math.max(140,620*distance**.72);
+ const duration=reduced?1:distance>1.01?Math.max(920,260*distance):Math.max(140,620*distance**.72);
  function frame(now){
  const u=Math.min(1,Math.max(0,(now-start)/duration));
  const ease=release?1-(1-u)**3:u*u*(3-2*u);
@@ -200,6 +234,7 @@ function settle(end,release=false){
  if(u<1)return requestAnimationFrame(frame);
  index=wrap(origin+end);origin=index;position=0;
  animating=false;prepare(end<0?-1:1);label();
+ if(index===n-1)playback(false);
  if(queued){const s=queued;queued=0;turn(s)}else schedule();
  }
  requestAnimationFrame(frame)
@@ -207,9 +242,11 @@ function settle(end,release=false){
 function turn(s){
  if(drag)return;
  if(animating){queued=s;return}
+ if(index+s<0||index+s>=n)return;
  origin=index;position=0;settle(s)
 }
 function playback(value){
+ if(value&&index===n-1&&!animating){origin=index;position=0;settle(-index)}
  auto=value;
  $('play').title=auto?'暂停（空格）':'自动翻页（空格）';
  $('play').setAttribute('aria-label',$('play').title);
@@ -229,7 +266,7 @@ stage.onpointermove=e=>{
  const dx=drag.x-e.clientX;
  if(!drag.moved&&Math.abs(dx)<6)return;
  drag.moved=true;
- seek(Math.max(-3,Math.min(3,dx/(drag.w*stride/100))));
+ seek(Math.max(-3,Math.min(3,dx/(drag.w*.32))));
 };
 stage.onpointerup=e=>{
  if(!drag||drag.id!==e.pointerId)return;
@@ -243,6 +280,7 @@ document.onkeydown=e=>{
  if(e.key==='ArrowRight')manual(1);
  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();playback(!auto)}
 };
-prepare(1);label();playback(auto);schedule(1550);
+window.addEventListener('resize',()=>paint(progress));
+prepare(1);label();playback(auto);schedule(2550);
 if(!reduced)stage.animate([{opacity:0,transform:'translateY(12px) scale(.975)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'});
 </script></html>

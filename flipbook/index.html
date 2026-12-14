@@ -74,6 +74,18 @@ p{line-height:1.55}
 #stage{width:min(60vw,69vh,610px)}
 @media(max-width:700px){#stage{width:min(79vw,70vh)}}
 @media(max-height:560px){#stage{width:min(70vw,65vh)}}
+
+/* Each viewport clips a full-size moving card at the fold. */
+#stage{width:min(58vw,70vh,640px)}
+#stage .half{width:180%;border-radius:0;box-shadow:none;pointer-events:none}
+.half::after{display:none}
+#stage .card{inset:0 auto auto 50%;height:100%;box-shadow:0 .4cqw 2cqw #131c3536;will-change:transform;overflow:hidden}
+#stage .card::after{content:"";position:absolute;inset:0;background:#142039;opacity:var(--shade,0)}
+#stack .half{--shade:.085}
+#sheet .half{background:transparent}
+#sheet:after{content:"";position:absolute;inset:0 45%;pointer-events:none;background:linear-gradient(90deg,transparent,#1018250c 49%,#fff1 51%,transparent)}
+@media(max-width:700px){#stage{width:min(76vw,70vh)}}
+@media(max-height:560px){#stage{width:min(62vw,62vh)}}
 </style>
 <a class="exit" href="https://arce-star.github.io/"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回主页</a><main>
 <div id="stage" aria-label="点击左侧或右侧翻页，也可以左右滑动"><div id="stack"></div><div id="sheet"></div></div>
@@ -116,8 +128,10 @@ for(let depth=4;depth>=1;depth--)for(const side of [-1,1]){
  const el=panel(stack,side>0?'half right':'half');
  rail.push({el,side,depth});
 }
-function track(x){
- return x<=1?20*x:20+10*(1-Math.pow(.47,x-1))/.53;
+const stride=32;
+function slide(el,side,position){
+ const offset=(side>0?-140:40)+position*stride;
+ el.firstElementChild.style.transform='translate3d('+offset+'%,0,0)';
 }
 for(let i=0;i<4;i++)halves.push(panel(sheet,'half'));
 const [old,fresh,front,back]=halves;
@@ -139,38 +153,53 @@ function prepare(s){
 function paint(t){
  progress=t;
  // Clip at the common fold while the cover, text and outside edges travel together.
- const out=track(t),incoming=track(1-t);
- old.style.width=(50+out)+'%';
- front.style.width=(50-out)+'%';
- fresh.style.width=(50+incoming)+'%';
- back.style.width=(50-incoming)+'%';
+ slide(old,-dir,-dir*t);
+ slide(front,dir,-dir*t);
+ slide(fresh,dir,dir*(1-t));
+ slide(back,-dir,dir*(1-t));
  for(const {el,side,depth} of rail){
    const x=depth+(side===dir?1-t:t);
-   el.style.width=(50+track(x))+'%';
-   el.style.opacity=Math.min(1,4-x);
+   slide(el,side,side*x);
+   el.style.opacity=Math.max(0,Math.min(1,(3.1-x)*1.5));
  }
- const a=180*t;
+ front.style.visibility=t<.5?"visible":"hidden";back.style.visibility=t>=.5?"visible":"hidden";const a=180*Math.max(0,Math.min(1,(t-.12)/.76));
  pose(front,dir,a);pose(back,-dir,180-a);
- const shadow=Math.sin(t*Math.PI);
+ const shadow=Math.sin(a*Math.PI/180);
  front.style.setProperty('--shade',shadow*.24);
  back.style.setProperty('--shade',shadow*.24);
- old.style.setProperty('--shade',t*.065);
- fresh.style.setProperty('--shade',(1-t)*.065);
+ old.style.setProperty('--shade',t*.085);
+ fresh.style.setProperty('--shade',(1-t)*.085);
 }
 function label(){
  $('count').innerHTML=String(index+1).padStart(2,'0')+' <span>/ '+String(n).padStart(2,'0')+'</span>';
 }
-function schedule(){clearTimeout(timer);if(auto&&!animating&&!drag)timer=setTimeout(()=>turn(1),4200)}
+let position=0,origin=0;
+function schedule(delay=2700){
+ clearTimeout(timer);
+ if(auto&&!animating&&!drag)timer=setTimeout(()=>{origin=index;position=0;settle(3)},delay);
+}
+// One continuous distance drives the entire fling. Crossing a book boundary
+// recycles the offscreen cards without restarting the easing curve.
+function seek(value){
+ position=value;
+ const s=value<0?-1:1,dist=Math.abs(value),whole=Math.floor(dist);
+ const next=wrap(origin+s*whole);
+ if(index!==next||dir!==s){index=next;prepare(s)}
+ paint(dist-whole);
+ const current=wrap(origin+s*Math.round(dist));
+ $('count').firstChild.nodeValue=String(current+1).padStart(2,'0')+' ';
+}
 function settle(end,release=false){
  animating=true;
- const from=progress,start=performance.now(),duration=reduced?1:Math.max(180,850*Math.abs(end-from)**.72);
+ const from=position,start=performance.now(),distance=Math.abs(end-from);
+ const duration=reduced?1:distance>1.01?920:Math.max(140,620*distance**.72);
  function frame(now){
  const u=Math.min(1,Math.max(0,(now-start)/duration));
  const ease=release?1-(1-u)**3:u*u*(3-2*u);
- paint(from+(end-from)*ease);
+ seek(from+(end-from)*ease);
  if(u<1)return requestAnimationFrame(frame);
- if(end)index=wrap(index+dir);
- animating=false;prepare(dir);label();
+ index=wrap(origin+end);origin=index;position=0;
+ animating=false;prepare(end<0?-1:1);label();
  if(queued){const s=queued;queued=0;turn(s)}else schedule();
  }
  requestAnimationFrame(frame)
@@ -178,8 +207,7 @@ function settle(end,release=false){
 function turn(s){
  if(drag)return;
  if(animating){queued=s;return}
- if(dir!==s)prepare(s);
- settle(1)
+ origin=index;position=0;settle(s)
 }
 function playback(value){
  auto=value;
@@ -194,21 +222,19 @@ $('prev').onclick=()=>manual(-1);$('next').onclick=()=>manual(1);$('play').oncli
 stage.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||animating)return;
  clearTimeout(timer);stage.setPointerCapture(e.pointerId);
- drag={id:e.pointerId,x:e.clientX,w:stage.clientWidth,moved:false};
+ origin=index;position=0;drag={id:e.pointerId,x:e.clientX,w:stage.clientWidth,moved:false};
 };
 stage.onpointermove=e=>{
  if(!drag||e.pointerId!==drag.id)return;
  const dx=drag.x-e.clientX;
  if(!drag.moved&&Math.abs(dx)<6)return;
  drag.moved=true;
- const s=dx>=0?1:-1;
- if(dir!==s)prepare(s);
- paint(Math.min(1,Math.abs(dx)/(drag.w*.8)));
+ seek(Math.max(-3,Math.min(3,dx/(drag.w*stride/100))));
 };
 stage.onpointerup=e=>{
  if(!drag||drag.id!==e.pointerId)return;
  const moved=drag.moved;drag=null;playback(false);
- if(moved)settle(progress>.19?1:0,true);
+ if(moved)settle(Math.sign(position)*Math.floor(Math.abs(position)+.62),true);
  else turn(e.clientX<innerWidth/2?-1:1);
 };
 stage.onpointercancel=()=>{if(drag){drag=null;settle(0,true)}};
@@ -217,6 +243,6 @@ document.onkeydown=e=>{
  if(e.key==='ArrowRight')manual(1);
  if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();playback(!auto)}
 };
-prepare(1);label();playback(auto);
+prepare(1);label();playback(auto);schedule(1550);
 if(!reduced)stage.animate([{opacity:0,transform:'translateY(12px) scale(.975)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'});
 </script></html>

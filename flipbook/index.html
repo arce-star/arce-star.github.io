@@ -33,7 +33,6 @@ nav{display:flex;align-items:center;gap:clamp(8px,2vw,22px);margin-top:clamp(46p
 button{background:transparent;border:0;color:inherit;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;border-radius:50%}
 button:hover,button:focus-visible{background:#657c601a}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#play{border:1px solid #a8ac9e}
 #count{font:14px Arial;letter-spacing:2px}
 #count span{color:#767568}
 @media(max-width:600px){#stage{width:min(84vw,72vh)}}
@@ -91,26 +90,39 @@ p{line-height:1.55}
 #stage:before{inset:94% -9% -6% -9%;background:#69583729}
 #stage .card{box-shadow:0 .3cqw 1cqw #51473236,0 0 0 .1cqw #5e523a29}
 #stack .card{background:#faf8f1}
-#summary{display:flex;gap:18px;align-items:center;margin-top:clamp(34px,7vh,65px);font-size:14px;color:#595e53}
-#marks{display:flex;gap:4px}
-#marks i{height:7px;width:clamp(10px,2vw,20px);border-radius:3px;background:#d8d3c7}
-#marks .done{background:#91ae9e}
-#marks .here{background:#326b55;transform:scaleY(1.65)}
-nav{margin-top:16px;gap:13px}
-#count{letter-spacing:1px;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:13px;margin-bottom:clamp(30px,5vh,56px);color:#3a594e;font:600 23px Georgia,"Songti SC",SimSun,serif;letter-spacing:.17em}
+header svg{width:36px;height:33px;stroke-width:1.9}
+nav{margin-top:clamp(38px,7vh,66px);gap:clamp(16px,3vw,36px)}
+nav button{background:#fffdf7;border:1px solid #ded8ca;color:#426457;width:46px;height:46px;box-shadow:0 3px 9px #775d3610;transition:background .18s,color .18s,transform .18s}
+button:enabled:hover,button:focus-visible{background:#416555;color:#fff;transform:translateY(-2px)}
+button:enabled:active{transform:scale(.94)}
+#summary{display:grid;justify-items:center;gap:10px}
+#stats{display:flex;align-items:center;gap:16px;color:#766f63;font:13px "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+#count{font:600 14px Georgia,"Microsoft YaHei",sans-serif;color:#335c4e;letter-spacing:.02em}
+#marks{display:flex;gap:5px;height:26px;align-items:flex-end}
+#marks i{height:17px;width:9px;border-radius:2px;background:#dcd5c8;position:relative}
+#marks i:nth-child(3n+1){height:20px}
+#marks i:after{content:"";position:absolute;inset:3px 1px auto;height:1px;background:#fff9}
+#marks i.done{background:#8ca99a}
+#marks i.here{background:#32604f;height:26px;width:11px}
+#marks i.here:after{background:#eac58b;box-shadow:0 15px #eac58b}
 button:disabled{opacity:.32;cursor:default}
-@media(max-width:700px){#stage{width:min(66vw,64vh)}#summary{gap:12px;font-size:13px}article p{font-size:3.45cqw}.author{font-size:3.45cqw}}
-@media(max-height:560px){#stage{width:min(60vw,54vh)}#summary{margin-top:20px}nav{margin-top:6px}}
+@media(max-width:700px){#stage{width:min(66vw,64vh)}header{font-size:20px}nav{gap:12px}nav button{width:40px;height:40px}#stats{font-size:12px;gap:9px}#count{font-size:13px}article p{font-size:3.45cqw}.author{font-size:3.45cqw}}
+@media(max-height:560px){#stage{width:min(60vw,54vh)}header{display:none}nav{margin-top:20px}}
 article{right:6cqw}article>div:last-child{width:41cqw}section{width:auto;left:6cqw;right:6cqw}
+
+@media(min-width:701px) and (min-height:561px){#stage{width:min(60vw,61vh,610px)}}
+@media(max-height:700px) and (min-height:561px){header{margin-bottom:18px}nav{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 <a class="exit" href="https://arce-star.github.io/"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回主页</a><main>
+<header><svg viewBox="0 0 46 38" aria-hidden="true"><path d="M23 33Q14 27 3 28V10Q15 9 23 17Q31 9 43 10V28Q32 27 23 33ZM23 17V33M8 16Q14 16 18 19M8 21Q14 21 18 24M28 19Q33 16 38 16M28 24Q33 21 38 21"/><path d="M23 10V2M17 9l-3-5M29 9l3-5" stroke="#b88a52"/></svg>我的书架</header>
 <div id="stage" aria-label="点击左侧或右侧翻页，也可以左右滑动"><div id="stack"></div><div id="sheet"></div></div>
-<div id="summary"><span id="passed"></span><div id="marks"></div><span id="left"></span></div>
-<nav>
-<button id="prev" title="上一页（←）"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<div id="count"></div>
-<button id="next" title="下一页（→）"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-<button id="play"></button>
+<nav aria-label="书架翻页">
+<button id="prev" aria-label="上一页" title="上一页（←）"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+<div id="summary"><div id="marks" aria-hidden="true"></div><div id="stats" aria-live="polite"><span id="passed"></span><span id="count"></span><span id="left"></span></div></div>
+<button id="next" aria-label="下一页" title="下一页（→）"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+
 </nav>
 </main>
 <script>
@@ -131,7 +143,7 @@ const cards=books.map(([name,author,percent,intro,tag,cover,bg,ink],i)=>{
  return `<div class="card"><article>${art}<div><h1>${name}</h1><div class="author">${author}</div><p>${intro}</p></div></article><section><div>${tag}</div><div>${percent===100?'已读完':'阅读中'}　<b>${percent}%</b></div><div class="track"><i style="width:${percent}%"></i></div></section></div>`
 });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let index=0,auto=!reduced,timer,animating=false,drag=null,dir=0,progress=0,queued=0;
+let index=0,animating=false,drag=null,dir=0,progress=0,queued=0;
 const halves=[];
 function panel(parent,cls){
  const el=document.createElement('div');el.className=cls;parent.append(el);
@@ -208,10 +220,7 @@ function label(current=index){
  $('next').disabled=current===n-1;
 }
 let position=0,origin=0;
-function schedule(delay=2700){
- clearTimeout(timer);
- if(auto&&!animating&&!drag)timer=setTimeout(()=>{origin=index;position=0;settle(Math.min(3,n-1-index))},delay);
-}
+
 // One continuous distance drives the entire fling. Crossing a book boundary
 // recycles the offscreen cards without restarting the easing curve.
 function seek(value){
@@ -234,8 +243,8 @@ function settle(end,release=false){
  if(u<1)return requestAnimationFrame(frame);
  index=wrap(origin+end);origin=index;position=0;
  animating=false;prepare(end<0?-1:1);label();
- if(index===n-1)playback(false);
- if(queued){const s=queued;queued=0;turn(s)}else schedule();
+ 
+ if(queued){const s=queued;queued=0;turn(s)}
  }
  requestAnimationFrame(frame)
 }
@@ -245,20 +254,11 @@ function turn(s){
  if(index+s<0||index+s>=n)return;
  origin=index;position=0;settle(s)
 }
-function playback(value){
- if(value&&index===n-1&&!animating){origin=index;position=0;settle(-index)}
- auto=value;
- $('play').title=auto?'暂停（空格）':'自动翻页（空格）';
- $('play').setAttribute('aria-label',$('play').title);
- $('play').innerHTML='<svg viewBox="0 0 24 24">'+(auto?'<path stroke-width="3" d="M9 6v12M15 6v12"/>':'<path fill="currentColor" d="M8 5l11 7-11 7z"/>')+'</svg>';
- schedule()
-}
-function manual(s){playback(false);turn(s)}
-$('prev').onclick=()=>manual(-1);$('next').onclick=()=>manual(1);$('play').onclick=()=>playback(!auto);
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
 
 stage.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||animating)return;
- clearTimeout(timer);stage.setPointerCapture(e.pointerId);
+ stage.setPointerCapture(e.pointerId);
  origin=index;position=0;drag={id:e.pointerId,x:e.clientX,w:stage.clientWidth,moved:false};
 };
 stage.onpointermove=e=>{
@@ -270,17 +270,16 @@ stage.onpointermove=e=>{
 };
 stage.onpointerup=e=>{
  if(!drag||drag.id!==e.pointerId)return;
- const moved=drag.moved;drag=null;playback(false);
+ const moved=drag.moved;drag=null;
  if(moved)settle(Math.sign(position)*Math.floor(Math.abs(position)+.62),true);
  else turn(e.clientX<innerWidth/2?-1:1);
 };
 stage.onpointercancel=()=>{if(drag){drag=null;settle(0,true)}};
 document.onkeydown=e=>{
- if(e.key==='ArrowLeft')manual(-1);
- if(e.key==='ArrowRight')manual(1);
- if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();playback(!auto)}
+ if(e.key==='ArrowLeft')turn(-1);
+ if(e.key==='ArrowRight')turn(1);
 };
 window.addEventListener('resize',()=>paint(progress));
-prepare(1);label();playback(auto);schedule(2550);
+prepare(1);label();
 if(!reduced)stage.animate([{opacity:0,transform:'translateY(12px) scale(.975)'},{opacity:1,transform:'none'}],{duration:480,easing:'ease-out'});
 </script></html>

@@ -66,6 +66,14 @@ article>div:last-child{width:43cqw;flex:none}
 .art,img{width:34cqw;flex-basis:34cqw;height:50cqw}
 h1{font-size:4.7cqw;letter-spacing:-.1cqw}
 p{line-height:1.55}
+
+.half{left:auto;right:50%;box-shadow:-.6cqw .4cqw 1.5cqw #111a372e}
+.half.right{right:auto;left:50%;box-shadow:.6cqw .4cqw 1.5cqw #111a372e}
+#stack .half{--shade:.065}
+#stack{filter:none}
+#stage{width:min(60vw,69vh,610px)}
+@media(max-width:700px){#stage{width:min(79vw,70vh)}}
+@media(max-height:560px){#stage{width:min(70vw,65vh)}}
 </style>
 <a class="exit" href="https://arce-star.github.io/"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回主页</a><main>
 <div id="stage" aria-label="点击左侧或右侧翻页，也可以左右滑动"><div id="stack"></div><div id="sheet"></div></div>
@@ -101,13 +109,15 @@ function panel(parent,cls){
  el.setBook=i=>{i=wrap(i);if(el.book!==i){el.innerHTML=cards[i];el.book=i}};
  return el;
 }
-// The paper block stays fixed. Only the two faces of the leaf rotate.
+// Every visible edge uses the same horizontal track, including the two split cards.
 stack.setAttribute('aria-hidden','true');
-for(let depth=4;depth>=1;depth--){
- const edge=document.createElement('div');
- edge.className='under';
- edge.style.inset=(depth*.88)+'cqw -'+(depth*1.08)+'cqw';
- stack.append(edge);
+const rail=[];
+for(let depth=4;depth>=1;depth--)for(const side of [-1,1]){
+ const el=panel(stack,side>0?'half right':'half');
+ rail.push({el,side,depth});
+}
+function track(x){
+ return x<=1?20*x:20+10*(1-Math.pow(.47,x-1))/.53;
 }
 for(let i=0;i<4;i++)halves.push(panel(sheet,'half'));
 const [old,fresh,front,back]=halves;
@@ -120,20 +130,32 @@ function prepare(s){
  const side=[-s,s,s,-s][i];
  el.classList.toggle('right',side>0);
  el.setBook(index+(i%2)*s);
- pose(el,side,5);
+ pose(el,side,0);
  });
 
+ for(const {el,side,depth} of rail)el.setBook(index+side*(depth+(side===s?1:0)));
  paint(0)
 }
 function paint(t){
  progress=t;
- const a=5+170*t;
+ // Clip at the common fold while the cover, text and outside edges travel together.
+ const out=track(t),incoming=track(1-t);
+ old.style.width=(50+out)+'%';
+ front.style.width=(50-out)+'%';
+ fresh.style.width=(50+incoming)+'%';
+ back.style.width=(50-incoming)+'%';
+ for(const {el,side,depth} of rail){
+   const x=depth+(side===dir?1-t:t);
+   el.style.width=(50+track(x))+'%';
+   el.style.opacity=Math.min(1,4-x);
+ }
+ const a=180*t;
  pose(front,dir,a);pose(back,-dir,180-a);
  const shadow=Math.sin(t*Math.PI);
  front.style.setProperty('--shade',shadow*.24);
  back.style.setProperty('--shade',shadow*.24);
- old.style.setProperty('--shade',t*.19);
- fresh.style.setProperty('--shade',(1-t)*.19);
+ old.style.setProperty('--shade',t*.065);
+ fresh.style.setProperty('--shade',(1-t)*.065);
 }
 function label(){
  $('count').innerHTML=String(index+1).padStart(2,'0')+' <span>/ '+String(n).padStart(2,'0')+'</span>';
@@ -141,7 +163,7 @@ function label(){
 function schedule(){clearTimeout(timer);if(auto&&!animating&&!drag)timer=setTimeout(()=>turn(1),4200)}
 function settle(end,release=false){
  animating=true;
- const from=progress,start=performance.now(),duration=reduced?1:Math.max(180,780*Math.abs(end-from)**.72);
+ const from=progress,start=performance.now(),duration=reduced?1:Math.max(180,850*Math.abs(end-from)**.72);
  function frame(now){
  const u=Math.min(1,Math.max(0,(now-start)/duration));
  const ease=release?1-(1-u)**3:u*u*(3-2*u);

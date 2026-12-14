@@ -7,13 +7,13 @@
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 48% 30%,#535e7e 0,#37415f 53%,#242d47);color:white;font-family:"Microsoft YaHei",sans-serif}
 main{min-height:100svh;display:grid;place-content:center;justify-items:center;overflow:hidden;padding:40px 0}
-#stage{width:min(68vw,69vh,610px);aspect-ratio:1.19;position:relative;container-type:inline-size;touch-action:pan-y;user-select:none;cursor:pointer}
+#stage{width:min(76vw,69vh,610px);aspect-ratio:1.19;position:relative;container-type:inline-size;touch-action:pan-y;user-select:none;cursor:pointer}
 #stage:before{content:"";position:absolute;inset:89% -18% -14% -18%;background:#0a102b99;filter:blur(4cqw);border-radius:50%}
 #stack,#sheet{position:absolute;inset:0}
 #stack{perspective:370cqw}
 .under,.card{position:absolute;inset:0;border-radius:3.4cqw;background:#f5f6f8;color:#191f2a}
 .under{overflow:hidden;box-shadow:0 1cqw 2cqw #08112e36,0 0 0 .14cqw #ccd1de;}
-.half{position:absolute;top:0;bottom:0;width:50.08%;overflow:hidden;transform-origin:right;left:0;border-radius:3.4cqw 0 0 3.4cqw;box-shadow:-.9cqw 1.2cqw 2cqw #13213c24}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transform-origin:right;left:0;border-radius:3.4cqw 0 0 3.4cqw;box-shadow:-.9cqw 1.2cqw 2cqw #13213c24}
 .right{left:auto;right:0;transform-origin:left;border-radius:0 3.4cqw 3.4cqw 0;box-shadow:.9cqw 1.2cqw 2cqw #13213c24}
 .card{width:100cqw;background:linear-gradient(115deg,#fff,#f2f4f7)}
 .right .card{left:auto;right:0}
@@ -36,10 +36,11 @@ svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 #play{border:1px solid #ffffff54}
 #count{font:14px Arial;letter-spacing:2px}
 #count span{color:#b1bbd3}
-@media(max-width:600px){#stage{width:min(81vw,72vh)}}
+@media(max-width:600px){#stage{width:min(84vw,72vh)}}
 
-.half{backface-visibility:hidden;will-change:transform;width:50.03%;box-shadow:none}
-.under{will-change:transform,opacity}
+.half{backface-visibility:hidden;will-change:transform;box-shadow:none}
+.under{background:linear-gradient(90deg,#e6e8ed,#fafbfc 1%,#cfd3dc 3%,#d3d8df 97%,#fafbfc 99%,#e6e8ed);box-shadow:0 .45cqw 1cqw #10183133,0 0 0 .12cqw #b9bfc9}
+#stack{filter:drop-shadow(0 2cqw 2cqw #10183142)}
 #sheet{filter:drop-shadow(0 5px 8px #10163130)}
 .exit{position:absolute;left:clamp(16px,4vw,64px);top:clamp(14px,4vh,44px);display:flex;gap:8px;align-items:center;text-decoration:none;color:#eff2ff;font-size:14px;padding:10px;z-index:5}
 .exit:hover{background:#ffffff1a;border-radius:24px}
@@ -59,6 +60,12 @@ p{font-size:3.1cqw;margin-top:2.1cqw}
 #sheet{filter:none}
 #stack{isolation:isolate}
 .half{box-shadow:0 0 .18cqw #27324733}
+
+article{left:6cqw;right:4cqw;gap:0;justify-content:space-between}
+article>div:last-child{width:43cqw;flex:none}
+.art,img{width:34cqw;flex-basis:34cqw;height:50cqw}
+h1{font-size:4.7cqw;letter-spacing:-.1cqw}
+p{line-height:1.55}
 </style>
 <a class="exit" href="https://arce-star.github.io/"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>返回主页</a><main>
 <div id="stage" aria-label="点击左侧或右侧翻页，也可以左右滑动"><div id="stack"></div><div id="sheet"></div></div>
@@ -88,17 +95,24 @@ const cards=books.map(([name,author,percent,intro,tag,cover,bg,ink],i)=>{
 });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let index=0,auto=!reduced,timer,animating=false,drag=null,dir=0,progress=0,queued=0;
-const halves=[],layers=[];
+const halves=[];
 function panel(parent,cls){
  const el=document.createElement('div');el.className=cls;parent.append(el);
  el.setBook=i=>{i=wrap(i);if(el.book!==i){el.innerHTML=cards[i];el.book=i}};
  return el;
 }
-for(let k of [-4,4,-3,3,-2,2,-1,1,0])layers.push([panel(stack,'under'),k]);
+// The paper block stays fixed. Only the two faces of the leaf rotate.
+stack.setAttribute('aria-hidden','true');
+for(let depth=4;depth>=1;depth--){
+ const edge=document.createElement('div');
+ edge.className='under';
+ edge.style.inset=(depth*.88)+'cqw -'+(depth*1.08)+'cqw';
+ stack.append(edge);
+}
 for(let i=0;i<4;i++)halves.push(panel(sheet,'half'));
 const [old,fresh,front,back]=halves;
 function pose(el,s,angle){
- el.style.transform='perspective(225cqw) rotateY('+(-s*angle)+'deg)';
+ el.style.transform='perspective(285cqw) rotateY('+(-s*angle)+'deg)';
 }
 function prepare(s){
  dir=s;
@@ -108,7 +122,7 @@ function prepare(s){
  el.setBook(index+(i%2)*s);
  pose(el,side,5);
  });
- for(const [el,k] of layers)el.setBook(index+k);
+
  paint(0)
 }
 function paint(t){
@@ -120,12 +134,6 @@ function paint(t){
  back.style.setProperty('--shade',shadow*.24);
  old.style.setProperty('--shade',t*.19);
  fresh.style.setProperty('--shade',(1-t)*.19);
- for(const [el,k] of layers){
- const x=k-dir*t,d=Math.abs(x),z=Math.min(d,3);
- const shift=Math.sign(x)*(1-Math.pow(.53,z))*34;
- el.style.transform='translate3d('+shift+'%,0,0) scale('+(1-z*.036)+')';
- el.style.opacity=String(Math.max(0,Math.min(1,4-d,d*16)));
- }
 }
 function label(){
  $('count').innerHTML=String(index+1).padStart(2,'0')+' <span>/ '+String(n).padStart(2,'0')+'</span>';

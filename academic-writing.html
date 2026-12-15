@@ -2,15 +2,15 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>学术写作工具箱</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+
 <style>
 :root{--bg:#faf8f4;--card:#fffef9;--ink:#2c2416;--ink-light:#4a3a2a;--muted:#8c7c6a;--accent:#3b5998;--accent2:#5a9e6f;--border:#e0d8c8;--radius:8px;--shadow:0 2px 16px rgba(40,30,10,0.06)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Noto Sans SC",-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 .topbar{background:var(--card);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;box-shadow:var(--shadow)}
 .topbar-brand{font-size:1.5rem;font-weight:600;letter-spacing:.04em;color:var(--ink)}
 .topbar-brand i{color:var(--accent);margin-right:8px}
@@ -763,8 +763,8 @@ let cur=null;
 
 // ═══════════════════ API ═══════════════════════════
 const DS="https://api.deepseek.com/chat/completions";
-function gk(){return localStorage.getItem("deepseek_api_key")||""}
-function saveKey(){const k=document.getElementById("apiKeyInp").value.trim();if(k&&k.startsWith("sk-")){localStorage.setItem("deepseek_api_key",k);document.getElementById("keyHint").textContent="已保存 ✓";setTimeout(()=>document.getElementById("keyHint").textContent="",3000)}}
+function gk(){return sessionStorage.getItem("deepseek_api_key")||""}
+function saveKey(){const k=document.getElementById("apiKeyInp").value.trim();if(k&&k.startsWith("sk-")){sessionStorage.setItem("deepseek_api_key",k);document.getElementById("keyHint").textContent="已保存 ✓";setTimeout(()=>document.getElementById("keyHint").textContent="",3000)}}
 
 // ═══════════════════ RENDER ═══════════════════════
 function renderNav(){
@@ -803,5 +803,6 @@ function st(m,t){const e=document.getElementById("statusMsg");e.textContent=m;e.
 
 (function(){document.getElementById("apiKeyInp").value=gk();if(gk()){document.getElementById("keyHint").textContent="已加载 ✓";setTimeout(()=>document.getElementById("keyHint").textContent="",2000)}renderNav();sel("zh2en_lx")})();
 </script>
+<script src="/assets/js/key-session-note.js"></script>
 </body>
 </html>

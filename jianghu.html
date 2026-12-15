@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>江湖行 · 侠客游记</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+
 <style>
-:root{--paper:#f5f0e8;--paper-alpha:rgba(245,240,232,0.88);--ink:#1a1008;--ink-light:#3a2a18;--ink-muted:#7a6a58;--red:#c23a2a;--gold:#b8860b;--jade:#4a7050;--pink:#c06070;--border:#c8b898;--font-title:"Ma Shan Zheng",cursive;--font-heading:"ZCOOL XiaoWei","Noto Serif SC",serif;--font-body:"Noto Serif SC",serif}
+:root{--paper:#f5f0e8;--paper-alpha:rgba(245,240,232,0.88);--ink:#1a1008;--ink-light:#3a2a18;--ink-muted:#7a6a58;--red:#c23a2a;--gold:#b8860b;--jade:#4a7050;--pink:#c06070;--border:#c8b898;--font-title:"Ma Shan Zheng","KaiTi","STKaiti",cursive;--font-heading:"ZCOOL XiaoWei","Noto Serif SC","Songti SC","SimSun",serif;--font-body:"Noto Serif SC","Songti SC","SimSun",serif}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:var(--font-body);background:#1a1208;color:var(--ink);min-height:100vh;display:flex;justify-content:center;overflow-x:hidden}
 canvas#bgCanvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;image-rendering:pixelated}
@@ -224,8 +224,8 @@ function showView(v){
 }
 // ═══════════════════ STORY ENGINE ═════════════════
 let SC=null;
-function gk(){return localStorage.getItem("deepseek_api_key")||""}
-function saveKey(){const k=document.getElementById("apiKeyInp").value.trim();if(k&&k.startsWith("sk-"))localStorage.setItem("deepseek_api_key",k)}
+function gk(){return sessionStorage.getItem("deepseek_api_key")||""}
+function saveKey(){const k=document.getElementById("apiKeyInp").value.trim();if(k&&k.startsWith("sk-"))sessionStorage.setItem("deepseek_api_key",k)}
 async function api(sys,usr,mt){const k=gk();const r=await fetch(DS_API,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+k},body:JSON.stringify({model:"deepseek-chat",messages:[{role:"system",content:sys},{role:"user",content:usr}],temperature:0.85,max_tokens:mt||4096})});const d=await r.json();if(!r.ok)throw new Error(d.error?.message||"API "+r.status);const m=d.choices[0].message.content.trim().match(/\{[\s\S]*\}/);if(!m)throw new Error("JSON解析失败");return JSON.parse(m[0])}
 
 async function go(lid){
@@ -337,5 +337,6 @@ function importSave(e){const f=e.target.files[0];if(!f)return;const reader=new F
 function esc(s){if(!s)return"";const d=document.createElement("div");d.textContent=s;return d.innerHTML}
 (function(){document.getElementById("apiKeyInp").value=gk();drawBg(G.bg||"ancient_temple");render()})();
 </script>
+<script src="/assets/js/key-session-note.js"></script>
 </body>
 </html>

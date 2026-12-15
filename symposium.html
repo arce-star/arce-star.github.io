@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>智者会饮 - Symposium</title>
     <style>
@@ -292,7 +293,7 @@ const sages = [
             sagePicker.appendChild(opt);
         });
 
-        apiKeyInput.value = localStorage.getItem('ds_key') || '';
+        apiKeyInput.value = sessionStorage.getItem('ds_key') || '';
 
         modeSelect.onchange = () => {
             sageSelectorWrap.style.display = modeSelect.value === 'manual' ? 'flex' : 'none';
@@ -316,7 +317,7 @@ const sages = [
         async function askAI(sysPrompt, currentSageName) {
             const key = apiKeyInput.value;
             if(!key) return alert("请填入 Key"), null;
-            localStorage.setItem('ds_key', key);
+            sessionStorage.setItem('ds_key', key);
 
             // 核心改进 1：在 System Prompt 结尾增加严格指令
             const strictPrompt = sysPrompt + ` 
@@ -432,5 +433,6 @@ const sages = [
 
         userInput.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); } };
     </script>
+<script src="/assets/js/key-session-note.js"></script>
 </body>
 </html>

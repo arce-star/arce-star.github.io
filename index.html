@@ -4,10 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>严亦乐 · 学术主页</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <meta name="description" content="严亦乐的个人学术主页：中国科学技术大学物理学院本科生的教育背景、科研与项目经历、竞赛奖项、论文与作品集。">
+    <link rel="canonical" href="https://arce-star.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="严亦乐 · 学术主页">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="严亦乐 · 学术主页">
+    <meta property="og:description" content="严亦乐的个人学术主页：中国科学技术大学物理学院本科生的教育背景、科研与项目经历、竞赛奖项、论文与作品集。">
+    <meta property="og:url" content="https://arce-star.github.io/">
+    <meta property="og:image" content="https://arce-star.github.io/assets/images/og-cover.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="严亦乐 · 学术主页">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="严亦乐 · 学术主页">
+    <meta name="twitter:description" content="严亦乐的个人学术主页：中国科学技术大学物理学院本科生的教育背景、科研与项目经历、竞赛奖项、论文与作品集。">
+    <meta name="twitter:image" content="https://arce-star.github.io/assets/images/og-cover.png">
+    <meta name="theme-color" content="#f5efe5">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "严亦乐",
+      "url": "https://arce-star.github.io/",
+      "email": "mailto:yan040217@mail.ustc.edu.cn",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "中国科学技术大学"
+      },
+      "sameAs": ["https://github.com/arce-star"]
+    }
+    </script>
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css">
+    <script defer src="/assets/vendor/katex/katex.min.js"></script>
+    <script defer src="/assets/vendor/katex/contrib/auto-render.min.js"></script>
     <style>
         :root {
             --blue: #0F4B91;
@@ -637,6 +669,48 @@ font-family:inherit;font-size:.88rem;text-align:left;transition:background .2s,b
 .sidebar-private-button svg{flex:none}
 @media(max-width:720px){.sidebar-private-button{width:auto;flex:0 0 auto;white-space:nowrap;margin:0;padding:8px 11px;font-size:.78rem}}
 
+/* Readability: keep the CV card at a comfortable measure on wide screens. */
+.content-panel{max-width:980px;margin-left:auto;margin-right:auto}
+@media(min-width:721px){
+  .cv-list li,.paper-ref,.edu-line{font-size:.95rem;line-height:1.75}
+  .cv-section-title{font-size:1.08rem}
+}
+@media(max-width:720px){.content-panel{max-width:none}}
+
+.sidebar-print-button{width:100%;display:flex;align-items:center;gap:10px;padding:10px 13px;margin:0 0 4px;border:0;border-radius:12px;background:transparent;color:#74695e;font:inherit;font-size:.86rem;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.sidebar-print-button:hover{background:#f0e9dd;color:#647d69}
+.sidebar-print-button:focus-visible{outline:2px solid #92a28d;outline-offset:2px}
+.sidebar-print-button i{width:18px;text-align:center;font-size:.85rem}
+@media(max-width:720px){.sidebar-print-button{width:auto;flex:0 0 auto;white-space:nowrap;margin:0;padding:8px 11px;font-size:.78rem}}
+
+.paper-links{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:6px;font-size:.85rem}
+.paper-bibtex{margin-top:10px;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.paper-bibtex summary{width:max-content;cursor:pointer;color:var(--blue);font-size:.82rem}
+.paper-bibtex summary:hover{color:var(--blue-light)}
+.paper-bibtex pre{margin:8px 0 0;padding:12px 14px;background:#f7f2e8;border:1px solid #e8ddce;border-radius:10px;font:0.78rem/1.55 Consolas,"SFMono-Regular",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#51483f;max-width:100%;overflow-x:auto}
+.copy-bibtex{margin-top:8px;border:1px solid #d9cfc0;background:#fffaf2;color:#647d69;border-radius:999px;padding:6px 14px;font:inherit;font-size:.78rem;cursor:pointer;transition:background .2s,border-color .2s}
+.copy-bibtex:hover{background:#eef2e9;border-color:#aebfaa}
+.copy-bibtex:focus-visible{outline:2px solid #92a28d;outline-offset:2px}
+
+@media print{
+  @page{margin:16mm}
+  html,body{background:#fff !important;color:#111 !important}
+  #quantum-bg,#sidebar,#private-view,#auth-overlay,#lock-btn,#lock-private-btn,#exit-private-btn,#ai-chat-btn,#ai-panel,#note-toc,#busuanzi_container_site_pv{display:none !important}
+  #public-view{display:block !important}
+  #main-content{margin:0 !important;padding:0 !important;max-width:none !important}
+  .content-panel{display:none !important;max-width:none !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:#fff !important;box-shadow:none !important}
+  .content-panel.active{display:block !important}
+  .content-panel:before{display:none !important}
+  a{color:#111 !important;text-decoration:none !important}
+  .cv-header{border-bottom-color:#999 !important}
+  .cv-name,.cv-section-title,.cv-highlight,.cv-tag{color:#111 !important}
+  .cv-contact{color:#444 !important}
+  .cv-list li,.paper-ref,.edu-line{font-size:11pt;line-height:1.65;max-width:none !important}
+  .cv-entry{break-inside:avoid}
+  .cv-section-title{break-after:avoid}
+  .cert-popup{display:none !important}
+}
+
     </style>
 </head>
 <body>
@@ -666,6 +740,8 @@ font-family:inherit;font-size:.88rem;text-align:left;transition:background .2s,b
                 <a href="keepsakes/"><i class="fas fa-book-open" aria-hidden="true"></i> 拾光手账</a>
                 <a href="reading.html"><i class="fas fa-book-reader" aria-hidden="true"></i> 文间 · 文学馆</a>
                 <a href="shijing/" aria-label="山河有诗，诗经阅读馆"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3.5 5.5c3.5-1.2 6.3-.8 8.5 1.2 2.2-2 5.1-2.4 8.5-1.2v13c-3.4-.9-6.2-.6-8.5 1-2.2-1.6-5.1-1.9-8.5-1z"/><path d="M12 6.7v12.8M6.7 10c1-.3 2.1-.2 3.1.3m4.5 0c1.1-.5 2.1-.6 3.1-.3"/></svg> 山河有诗 · 诗经</a>
+                <a href="video-ai.html"><i class="fas fa-video" aria-hidden="true"></i> 一句话视频</a>
+                <button type="button" id="print-cv-btn" class="sidebar-print-button" title="打印当前 CV（关于我）"><i class="fas fa-file-pdf" aria-hidden="true"></i> 打印 / 导出 CV</button>
                 <button type="button" id="open-private-nav" class="sidebar-private-button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>私人空间</span></button>
             </div>
             <div class="sidebar-footer">© 2026 arce-star</div>
@@ -787,7 +863,7 @@ font-family:inherit;font-size:.88rem;text-align:left;transition:background .2s,b
                 </div>
 
                 <div class="cv-section">
-                    <div class="cv-section-title">竞赛奖项 <span style="font-weight:400;font-size:0.75rem;color:#999;">(鼠标悬停查看证书)</span></div>
+                    <div class="cv-section-title">竞赛奖项</div>
                     <ul class="cv-list">
                         <li class="award-item">第十七届全国大学生数学竞赛 (非数学A类) <strong>一等奖</strong> <span style="float:right;color:var(--text-light);">2025.11</span></li>
                         <li class="award-item">第十九届"挑战杯"全国大学生课外学术科技作品竞赛 <strong>国家级三等奖</strong> <span style="float:right;color:var(--text-light);">2025.11</span></li>
@@ -852,18 +928,52 @@ font-family:inherit;font-size:.88rem;text-align:left;transition:background .2s,b
                     <div class="cv-entry">
                         <p class="paper-ref">
                             Wentao Xu (导师一作), Yuqi Zhu, <strong>Yile Yan (通讯作者)</strong>.<br>
-                            <em>Bias in Decision-Making for AI's Ethical Dilemmas: A Comparative Study of Open-source and Closed-source Large Language Models.</em><br>
-                            In Proceedings of the 19th International AAAI Conference on Web and Social Media (<strong>ICWSM 2026</strong>). Accepted.<br>
-                            <a href="https://doi.org/10.1609/icwsm.v20i1.42766" target="_blank">DOI: 10.1609/icwsm.v20i1.42766</a>
+                            <em>Bias in Decision-Making for AI's Ethical Dilemmas: A Comparative Study of ChatGPT and Claude.</em><br>
+                            In Proceedings of the Twentieth International AAAI Conference on Web and Social Media (<strong>ICWSM 2026</strong>), 20(1): 2554–2566. Published.<br>
+                            <a href="https://doi.org/10.1609/icwsm.v20i1.42766" target="_blank" rel="noopener">DOI: 10.1609/icwsm.v20i1.42766</a>
                         </p>
+                        <div class="paper-links">
+                            <a href="https://scholar.google.com/scholar?q=Bias%20in%20Decision-Making%20for%20AI's%20Ethical%20Dilemmas%3A%20A%20Comparative%20Study%20of%20ChatGPT%20and%20Claude" target="_blank" rel="noopener">Google Scholar</a>
+                        </div>
+                        <details class="paper-bibtex">
+                            <summary>BibTeX</summary>
+                            <pre id="bib-xu2026">@inproceedings{xu2026bias,
+  author    = {Xu, Wentao and Zhu, Yuqi and Yan, Yile},
+  title     = {Bias in Decision-Making for AI's Ethical Dilemmas: A Comparative Study of ChatGPT and Claude},
+  booktitle = {Proceedings of the Twentieth International AAAI Conference on Web and Social Media},
+  volume    = {20},
+  number    = {1},
+  pages     = {2554--2566},
+  year      = {2026},
+  doi       = {10.1609/icwsm.v20i1.42766}
+}</pre>
+                            <button type="button" class="copy-bibtex" data-target="bib-xu2026">复制 BibTeX</button>
+                        </details>
                     </div>
                     <div class="cv-entry" style="margin-top:20px;">
                         <p class="paper-ref">
                             汪家荣, <strong>严亦乐</strong>, 林奕成, 范钰明, 等.<br>
                             <em>基于傅里叶变换光谱验证维恩位移定律.</em><br>
                             物理实验, 2024, 44(8): 38-43. 第二作者.<br>
-                            <a href="https://wlsy.nenu.edu.cn/2408wjr.pdf" target="_blank">DOI: 10.19655/j.cnki.1005-4642.2024.08.006</a>
+                            <a href="https://wlsy.nenu.edu.cn/2408wjr.pdf" target="_blank" rel="noopener">DOI: 10.19655/j.cnki.1005-4642.2024.08.006</a>
                         </p>
+                        <div class="paper-links">
+                            <a href="https://scholar.google.com/scholar?q=%E5%9F%BA%E4%BA%8E%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2%E5%85%89%E8%B0%B1%E9%AA%8C%E8%AF%81%E7%BB%B4%E6%81%A9%E4%BD%8D%E7%A7%BB%E5%AE%9A%E5%BE%8B" target="_blank" rel="noopener">Google Scholar</a>
+                        </div>
+                        <details class="paper-bibtex">
+                            <summary>BibTeX</summary>
+                            <pre id="bib-wang2024">@article{wang2024wien,
+  author  = {汪家荣 and 严亦乐 and 林奕成 and 范钰明 and others},
+  title   = {基于傅里叶变换光谱验证维恩位移定律},
+  journal = {物理实验},
+  year    = {2024},
+  volume  = {44},
+  number  = {8},
+  pages   = {38--43},
+  doi     = {10.19655/j.cnki.1005-4642.2024.08.006}
+}</pre>
+                            <button type="button" class="copy-bibtex" data-target="bib-wang2024">复制 BibTeX</button>
+                        </details>
                     </div>
                 </div>
             </div>
@@ -1130,7 +1240,7 @@ def default_calcset(ohlcv):
 
             <!-- Footer -->
             <div style="text-align:center;margin-top:48px;color:#ccc;font-size:0.8rem;">
-                <p>© 2025 严亦乐 &nbsp;·&nbsp; arce-star.github.io</p>
+                <p>© 2026 严亦乐 &nbsp;·&nbsp; arce-star.github.io</p>
                 <span id="busuanzi_container_site_pv">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
             </div>
         </div>
@@ -1162,7 +1272,6 @@ def default_calcset(ohlcv):
     <button id="lock-private-btn" type="button" title="锁定后须重新输入密码">锁定私人区</button>
 
     <script src="js/auth.js"></script>
-    <script src="js/encrypted-content.js"></script>
     <script>
         // ===== 侧栏导航 =====
         // Use real links for keyboard/mobile accessibility, and guard unavailable panels.
@@ -1191,6 +1300,11 @@ def default_calcset(ohlcv):
                 event.preventDefault();
                 showPublicPanel(panelName);
             });
+        });
+        const printCvBtn = document.getElementById('print-cv-btn');
+        if (printCvBtn) printCvBtn.addEventListener('click', () => {
+            if (!showPublicPanel('about')) return;
+            window.setTimeout(() => window.print(), 150);
         });
         const requestedPanel = location.hash.match(/^#panel-([a-z0-9-]+)$/i);
         if (requestedPanel) showPublicPanel(requestedPanel[1], false);
@@ -1289,11 +1403,26 @@ def default_calcset(ohlcv):
             if (event.key === 'Enter' && !loginBtn.disabled) attemptLogin();
         });
 
+        let privateContentPromise = null;
+        function loadPrivateContent() {
+            if (typeof ENCRYPTED_CONTENT !== 'undefined') return Promise.resolve();
+            if (!privateContentPromise) {
+                privateContentPromise = new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = 'js/encrypted-content.js';
+                    script.onload = () => typeof ENCRYPTED_CONTENT !== 'undefined' ? resolve() : reject(new Error('加密内容加载失败，请刷新后重试。'));
+                    script.onerror = () => reject(new Error('加密内容加载失败，请检查网络后重试。'));
+                    document.head.appendChild(script);
+                }).catch(error => { privateContentPromise = null; throw error; });
+            }
+            return privateContentPromise;
+        }
+
         async function attemptLogin() {
             if (loginBtn.disabled) return;
             const pwd = pwdInput.value;
             if (!pwd) { pwdInput.focus(); return; }
-            if (typeof Auth === 'undefined' || typeof ENCRYPTED_CONTENT === 'undefined') {
+            if (typeof Auth === 'undefined') {
                 authError.textContent = '加密模块未加载，请刷新后重试。';
                 authError.style.display = 'block';
                 return;
@@ -1302,6 +1431,7 @@ def default_calcset(ohlcv):
             loginBtn.disabled = true;
             authError.style.display = 'none';
             try {
+                if (typeof ENCRYPTED_CONTENT === 'undefined') await loadPrivateContent();
                 const decryptedHtml = await Auth.decryptContent(ENCRYPTED_CONTENT, pwd);
                 if (!decryptedHtml) {
                     authError.textContent = '密码不正确，请再试一次。';
@@ -1772,6 +1902,45 @@ def default_calcset(ohlcv):
                 const parent = tabGroup.parentElement;
                 parent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
                 parent.querySelector('#' + panelId).classList.add('active');
+            });
+        });
+
+        // BibTeX 复制
+        async function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    return;
+                } catch (error) {
+                    // Fall through to the selection-based fallback below.
+                }
+            }
+            return new Promise((resolve, reject) => {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                let ok = false;
+                try { ok = document.execCommand('copy'); } catch (e) {}
+                area.remove();
+                ok ? resolve() : reject(new Error('copy failed'));
+            });
+        }
+        document.querySelectorAll('.copy-bibtex').forEach(button => {
+            button.addEventListener('click', async () => {
+                const target = document.getElementById(button.dataset.target);
+                if (!target) return;
+                const original = button.textContent;
+                try {
+                    await copyText(target.textContent.trim());
+                    button.textContent = '已复制 ✓';
+                } catch (error) {
+                    button.textContent = '复制失败';
+                }
+                window.setTimeout(() => { button.textContent = original; }, 1800);
             });
         });
     </script>

@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>名侦探柯南 · 真实剧本推演</title>
     <style>
@@ -449,7 +450,7 @@ if(!sessionStorage.getItem('_arce_session')){
 
         startBtn.onclick = () => {
             if(!apiKeyInput.value) return alert("请输入 DeepSeek API Key");
-            localStorage.setItem('mika_ds_key', apiKeyInput.value);
+            sessionStorage.setItem('mika_ds_key', apiKeyInput.value);
             
             const selVal = parseInt(document.getElementById('case-selector').value);
             currentCase = casesDatabase[selVal];
@@ -587,8 +588,9 @@ if(!sessionStorage.getItem('_arce_session')){
         sendBtn.onclick = handleUserSpeak;
         userInput.addEventListener("keypress", (e) => { if(e.key === "Enter" && !userInput.disabled) handleUserSpeak(); });
 
-        if(localStorage.getItem('mika_ds_key')) apiKeyInput.value = localStorage.getItem('mika_ds_key');
+        if(sessionStorage.getItem('mika_ds_key')) apiKeyInput.value = sessionStorage.getItem('mika_ds_key');
     })();
 </script>
+<script src="/assets/js/key-session-note.js"></script>
 </body>
 </html>

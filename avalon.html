@@ -2,10 +2,11 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>阿瓦隆 · AI 六人局</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+
     <style>
         :root {
             --bg: #f5f0e8; --surface: #fffef9; --surface2: #ede6d8;
@@ -15,7 +16,7 @@
             --evil: #c0392b; --evil-glow: #a93226;
             --accent: #5c8dc9;
             --radius: 8px; --radius-lg: 14px;
-            --font-title: 'Cinzel', serif; --font-body: 'Noto Sans SC', -apple-system, sans-serif;
+            --font-title: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif; --font-body: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
         }
         * { margin:0; padding:0; box-sizing:border-box; }
         body {
@@ -499,7 +500,7 @@ function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 function randInt(max) { return Math.floor(Math.random() * max); }
 
 function getKey() {
-    return localStorage.getItem("deepseek_api_key") || "";
+    return sessionStorage.getItem("deepseek_api_key") || "";
 }
 function addLog(msg, cls = '') {
     const log = document.getElementById('gameLog');
@@ -1644,7 +1645,7 @@ async function startGame() {
         return;
     }
 
-    localStorage.setItem("deepseek_api_key", apiKey);
+    sessionStorage.setItem("deepseek_api_key", apiKey);
 
     state = initGameState(selectedSeat, playerName);
 
@@ -1759,5 +1760,6 @@ function init() {
 
 document.addEventListener('DOMContentLoaded', init);
 </script>
+<script src="/assets/js/key-session-note.js"></script>
 </body>
 </html>

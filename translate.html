@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DeepSeek 翻译</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+
     <style>
         :root {
             --bg: #faf9f7; --card: #fffef9; --ink: #3b3226; --muted: #8c8072;
@@ -16,7 +16,7 @@
         }
         * { margin:0; padding:0; box-sizing:border-box; }
         body {
-            font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--ink); min-height: 100vh; line-height: 1.6;
             -webkit-font-smoothing: antialiased;
@@ -243,14 +243,14 @@ const STORAGE_KEY = "deepseek_api_key";
 const DS_API = "https://api.deepseek.com/chat/completions";
 
 function getKey() {
-    return localStorage.getItem(STORAGE_KEY) || "";
+    return sessionStorage.getItem(STORAGE_KEY) || "";
 }
 
 function saveKey() {
     const key = document.getElementById("apiKey").value.trim();
     if (!key) { setStatus("请输入 API Key", "error"); return; }
     if (!key.startsWith("sk-")) { setStatus("API Key 格式不正确，应以 sk- 开头", "error"); return; }
-    localStorage.setItem(STORAGE_KEY, key);
+    sessionStorage.setItem(STORAGE_KEY, key);
     document.getElementById("keyStatus").textContent = "已保存 ✓";
     setStatus("API Key 已保存到本地", "success");
     setTimeout(() => document.getElementById("keyStatus").textContent = "", 3000);
@@ -392,5 +392,6 @@ document.addEventListener("keydown", e => {
 });
 </script>
 
+<script src="/assets/js/key-session-note.js"></script>
 </body>
 </html>

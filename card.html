@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Void Reactor</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="/assets/vendor/matter/matter.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
         :root { --neon-blue: #00f3ff; --neon-red: #ff0055; --base-width: 360px; --base-height: 520px; }
-        body { margin: 0; height: 100vh; background: #050505 radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000 70%); display: flex; justify-content: center; align-items: center; font-family: 'Rajdhani', sans-serif; overflow: hidden; perspective: 1200px; }
+        body { margin: 0; height: 100vh; background: #050505 radial-gradient(circle at 50% 50%, #1a1a2e 0%, #000 70%); display: flex; justify-content: center; align-items: center; font-family: 'Rajdhani','Segoe UI',Arial,sans-serif; overflow: hidden; perspective: 1200px; }
         
         #scaler { transform-origin: center center; width: var(--base-width); height: var(--base-height); position: relative; }
         .card-scene { width: 100%; height: 100%; transform-style: preserve-3d; }
@@ -24,9 +24,9 @@
         
         .layer-ui { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: translateZ(40px); color: white; pointer-events: none; }
         .top-bar { position: absolute; top: 25px; left: 25px; right: 25px; display: flex; justify-content: space-between; }
-        .h-tag { font-family: 'Orbitron'; font-size: 10px; border: 1px solid var(--neon-blue); padding: 4px 8px; color: var(--neon-blue); background: rgba(0,0,0,0.5); }
+        .h-tag { font-family: 'Orbitron','Segoe UI',Arial,sans-serif; font-size: 10px; border: 1px solid var(--neon-blue); padding: 4px 8px; color: var(--neon-blue); background: rgba(0,0,0,0.5); }
         .main-title { position: absolute; top: 120px; left: 25px; }
-        .main-title h1 { font-family: 'Orbitron'; font-weight: 900; font-size: 40px; line-height: 0.9; margin: 0; text-shadow: 0 5px 15px rgba(0,0,0,0.5); background: linear-gradient(to right, #fff, var(--neon-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .main-title h1 { font-family: 'Orbitron','Segoe UI',Arial,sans-serif; font-weight: 900; font-size: 40px; line-height: 0.9; margin: 0; text-shadow: 0 5px 15px rgba(0,0,0,0.5); background: linear-gradient(to right, #fff, var(--neon-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .control-area { position: absolute; bottom: 25px; left: 25px; right: 25px; background: rgba(0,0,0,0.7); backdrop-filter: blur(12px); padding: 15px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); pointer-events: auto; z-index: 100; }
         
         input[type="range"] { -webkit-appearance: none; width: 100%; height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; outline: none; margin-top: 10px; }
@@ -37,7 +37,7 @@
         
         #shatter-container { position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
         .shard { position: absolute; background: rgba(255,255,255,0.9); box-shadow: 0 0 10px var(--neon-blue); }
-        .reboot-screen { position: absolute; top:0; left:0; width:100%; height:100%; background: #000; display: flex; justify-content: center; align-items: center; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.5s; color: white; font-family: 'Orbitron'; }
+        .reboot-screen { position: absolute; top:0; left:0; width:100%; height:100%; background: #000; display: flex; justify-content: center; align-items: center; z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.5s; color: white; font-family: 'Orbitron','Segoe UI',Arial,sans-serif; }
         .reboot-screen.visible { opacity: 1; pointer-events: auto; }
         
         @keyframes pulse { to { transform: translate(-50%,-50%) scale(1.2); opacity: 0.6; } }

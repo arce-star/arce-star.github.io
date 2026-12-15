@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>单词本</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+
     <style>
         :root {
             --bg: #faf9f7; --card: #fffef9; --ink: #3b3226; --muted: #8c8072;
@@ -17,7 +17,7 @@
         }
         * { margin:0; padding:0; box-sizing:border-box; }
         body {
-            font-family: "Noto Sans SC", -apple-system, sans-serif;
+            font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
             background: var(--bg);
             background-image: radial-gradient(ellipse at 80% 20%, rgba(90,120,170,0.05) 0%, transparent 60%);
             color: var(--ink); min-height: 100vh; -webkit-font-smoothing: antialiased;
@@ -304,14 +304,14 @@ function saveCards(cards) {
 }
 
 function getApiKey() {
-    return localStorage.getItem(API_KEY_STORE) || "";
+    return sessionStorage.getItem(API_KEY_STORE) || "";
 }
 
 function saveApiKey() {
     const key = document.getElementById("apiKey").value.trim();
     if (!key) { setAddStatus("请输入 API Key", "error"); return; }
     if (!key.startsWith("sk-")) { setAddStatus("Key 格式不正确，应以 sk- 开头", "error"); return; }
-    localStorage.setItem(API_KEY_STORE, key);
+    sessionStorage.setItem(API_KEY_STORE, key);
     setAddStatus("API Key 已保存", "success");
 }
 
@@ -564,5 +564,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<script src="/assets/js/key-session-note.js"></script>
 </body>
 </html>

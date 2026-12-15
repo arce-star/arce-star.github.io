@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex,nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>学庐 · 翻译 & 单词本</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans:wght@400;500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+
     <style>
         :root {
             --parchment: #f5ead0; --parchment-dark: #eadbba; --parchment-light: #faf3e3;
@@ -17,8 +17,8 @@
             --shadow: 0 3px 16px rgba(60,30,10,0.08);
             --shadow-lg: 0 8px 36px rgba(60,30,10,0.14);
             --radius: 6px;
-            --font-heading: "Noto Serif SC", "Ma Shan Zheng", serif;
-            --font-body: "Noto Sans SC", "Noto Sans", sans-serif;
+            --font-heading: "Noto Serif SC", "Ma Shan Zheng", "KaiTi", "Songti SC", "SimSun", serif;
+            --font-body: "Noto Sans SC", "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
         }
         * { margin:0; padding:0; box-sizing:border-box; }
         body {
@@ -292,7 +292,7 @@
             color: var(--ink); margin-bottom: 1px;
         }
         .word-card .wc-phonetic {
-            font-family: "Noto Sans", sans-serif;
+            font-family: "Noto Sans","Segoe UI",Arial,sans-serif;
             font-size: 0.84rem; color: var(--accent); margin-bottom: 6px;
             font-weight: 400; font-style: normal; letter-spacing: 0.01em;
         }
@@ -567,7 +567,7 @@ if(!sessionStorage.getItem('_arce_session')){
                 <div class="fc-front"><div class="fc-word" id="fcFrontWord">?</div><div class="fc-hint">轻触翻转查看释义</div></div>
                 <div class="fc-back">
                     <div class="fc-word" id="fcBackWord"></div>
-                    <div class="wc-phonetic" id="fcPhonetic" style="font-family:'Noto Sans',sans-serif;font-size:0.88rem;color:var(--accent);font-style:normal"></div>
+                    <div class="wc-phonetic" id="fcPhonetic" style="font-family:'Noto Sans','Segoe UI',Arial,sans-serif;font-size:0.88rem;color:var(--accent);font-style:normal"></div>
                     <div class="wc-field"><div class="wc-field-label">释义</div><div id="fcMeaning"></div></div>
                     <div class="wc-field"><div class="wc-field-label">词组</div><div id="fcPhrases"></div></div>
                     <div class="wc-example" id="fcExample" style="margin-top:6px;font-size:0.82rem"></div>
@@ -643,7 +643,7 @@ const LANG_NAMES = {auto:"自动检测",zh:"中文",en:"English",ja:"日本語",
 // cards: { id, word, phonetic, partOfSpeech, meaning, phrases, example, createdAt }
 function loadNotebooks() { try{return JSON.parse(localStorage.getItem("notebooks"))||[]}catch(e){return[]} }
 function saveNotebooks(nb) { localStorage.setItem("notebooks", JSON.stringify(nb)); }
-function getKey() { return localStorage.getItem("deepseek_api_key")||""; }
+function getKey() { return sessionStorage.getItem("deepseek_api_key")||""; }
 function loadQuizHistory() { try{return JSON.parse(localStorage.getItem("quiz_history"))||[]}catch(e){return[]} }
 
 let currentNbId = null;
@@ -758,7 +758,7 @@ function saveKey() {
     const k = document.getElementById("apiKeyInp").value.trim();
     if (!k) return;
     if (!k.startsWith("sk-")) { document.getElementById("keyHint").textContent = "格式错误"; return; }
-    localStorage.setItem("deepseek_api_key", k);
+    sessionStorage.setItem("deepseek_api_key", k);
     document.getElementById("keyHint").textContent = "已保存 ✓";
     setTimeout(() => document.getElementById("keyHint").textContent = "", 3000);
 }
@@ -1087,5 +1087,6 @@ function esc(s) { if(!s)return""; const d=document.createElement("div"); d.textC
 })();
 </script>
 
+<script src="/assets/js/key-session-note.js"></script>
 </body>
 </html>

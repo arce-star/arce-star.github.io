@@ -1,4 +1,4 @@
-import { createCA } from 'https://cdn.jsdelivr.net/gh/distillpub/post--growing-ca@a12c7efa541b5770043a8d5470bffeacfd7b0435/public/ca.js';
+import { createCA } from '/assets/vendor/neural-ca/ca.js';
 
 const canvas = document.getElementById('nca-canvas');
 const loadingEl = document.getElementById('nca-loading');
@@ -21,7 +21,7 @@ const angleRange = document.getElementById('nca-angle');
 const angleValue = document.getElementById('nca-angle-value');
 const visSelect = document.getElementById('nca-vis-mode');
 
-const MODEL_ROOT = 'https://cdn.jsdelivr.net/gh/distillpub/post--growing-ca@a12c7efa541b5770043a8d5470bffeacfd7b0435/public/webgl_models8';
+const MODEL_ROOT = '/assets/vendor/neural-ca/models';
 const GRID_W = 96;
 const GRID_H = 96;
 const SPEEDS = [0.1, 0.25, 0.5, 1, 2, 4];
@@ -149,7 +149,7 @@ async function loadModel() {
     console.error(error);
     loading = false;
     setLoading(`模型载入失败：${error.message}`, true);
-    setStatus('需要 WebGL，并且浏览器必须能够访问 jsDelivr CDN。');
+    setStatus('需要 WebGL，且本地模型文件需可访问；请检查浏览器网络与缓存。');
   }
 }
 

@@ -1,3 +1,4 @@
-theme: jekyll-theme-minimal
-title: Octocat's homepage
-description: Bookmark this to keep an eye on my project updates!
+# GitHub Pages 使用根目录的 .nojekyll 直接发布静态文件；
+# 此文件仅保留站点元信息，不设置 Jekyll theme。
+title: 严亦乐 · 学术主页
+description: 严亦乐的个人学术主页：中国科学技术大学物理学院本科生的教育背景、科研与项目经历、竞赛奖项、论文与作品集。

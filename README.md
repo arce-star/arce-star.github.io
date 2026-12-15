@@ -24,7 +24,7 @@ GitHub Actions 会在 push 和 pull request 时自动运行这两项（见 `.git
 
 ## 目录
 
-- `index.html`：学术主页主页面（关于我、论文、MATLAB 项目、MadEvolve）。
+- `index.html`：学术主页主页面（关于我、论文、MATLAB 项目、MadEvolve、绘图 Prompt）。
 - `complex-lab.html`、`life.html`、`neural-life.html` 等：Complex Systems Lab 交互实验。
 - `flipbook/`、`volatility-radar/`、`plan-e/`、`reading.html`、`shijing/`、`keepsakes/`、`video-ai.html`：各独立子站。
 - `assets/`：样式、脚本、数据、图片和本地化的第三方资源。
@@ -38,6 +38,13 @@ GitHub Actions 会在 push 和 pull request 时自动运行这两项（见 `.git
 - 修改后请先在本地预览，并运行上面的检查命令。
 - 新增公开页面时，同步更新 `sitemap.xml`（或手动生成）并确认没有把页面放进 robots 禁止抓取的路径。
 - 分享封面位于 `assets/images/og-cover.png`（1200×630），各入口页的 Open Graph 元数据引用它。
+
+## 绘图 Prompt
+
+- 数据在 `assets/data/drawing-prompts.json`，示例图在 `assets/images/prompts/`；卡片和详情弹窗由 `index.html` 渲染。
+- 新增 Prompt：向 JSON 的 `prompts` 数组追加对象，至少提供 `id`、`title`、`summary`（或 `description`）、`prompt`、`cover`/`images`、`author`、`source`、`sourceUrl`、`collection`、`collectionUrl`、`model`、`ratio`、`tags`。
+- 首页只会在打开“绘图 Prompt”面板时请求该 JSON，新增条目不需要改 HTML。
+- 提示词和示例图的版权归原作者；新增时请保留 `author`、`sourceUrl`、`collectionUrl` 等来源信息。
 
 ## 私人区
 

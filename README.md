@@ -16,7 +16,7 @@ node scripts/serve.mjs 8080     # 指定端口
 ## 检查
 
 ```powershell
-node --test tests/                 # 单元测试
+node --test                        # 单元测试（自动发现 tests/ 下的测试文件）
 node scripts/check-links.mjs       # 本地链接与资源路径检查
 ```
 

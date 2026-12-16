@@ -4,26 +4,27 @@
 </style>
 <header><a href="../" id="back">← 返回主页</a><small>YILE YAN　/　ILLUSTRATIONS</small></header>
 <h1>光影画廊</h1><p id="desc">电影光色与日常片段　/　AI 插画作品</p>
-<nav><button class="on">全部</button><button>★ 精选</button><button hidden>待展示</button><button id="pub" hidden>发布到主页</button><span id="msg"></span></nav>
+<nav><button class="on">全部</button><button>★ 精选</button><button id="pub" hidden>同步到主页</button><span id="msg"></span></nav>
 <main></main><dialog><img alt="作品大图"><footer><button>←</button><button>→</button><span></span><a target="_blank">查看大图</a><button style="margin-left:auto">关闭 ×</button></footer></dialog>
 <script>
 const $=s=>document.querySelector(s),local=location.origin==='http://127.0.0.1:19216',grid=$('main'),box=$('dialog'),tabs=document.querySelectorAll('nav button'),msg=$('#msg')
 let list=[],d={},shown=[],mode=0,pos=0,busy=false
-if(local){$('#desc').textContent='本地选图 · 勾选展示或精选后自动存草稿，点发布才会更新公开主页。';$('#back').href='https://arce-star.github.io/gallery/';$('#back').textContent='← 查看公开画廊';tabs[2].hidden=tabs[3].hidden=false}
+if(local){$('#desc').textContent='高清作品自动收录。点星标选择精选，再同步到主页。';$('#back').href='https://arce-star.github.io/gallery/';$('#back').textContent='← 查看公开画廊';tabs[2].hidden=false}
 function paint(){
 let prev=box.open?shown[pos]?.id:null
-shown=list.filter(x=>mode===0||d[x.id]>= (mode===1?2:1)).sort((a,b)=>local?0:d[b.id]-d[a.id])
+shown=list.filter(x=>mode===0||d[x.id]>= (mode===1?2:1)).sort((a,b)=>(d[b.id]===2)-(d[a.id]===2))
 tabs[0].textContent='全部 '+list.length;tabs[1].textContent='★ 精选 '+Object.values(d).filter(v=>v===2).length;tabs[2].textContent='待展示 '+Object.keys(d).length
-grid.innerHTML=shown.map(({id,title},i)=>'<article class="'+(local?'local':'')+'"><img loading="lazy" src="'+id+'.jpg" alt="'+title+'" onclick="openPic('+i+')"><div class="row"><b>'+id+'</b><strong>'+title+'</strong>'+(local?'<button class="'+(d[id]?'on':'')+'" onclick="togglePick('+i+',1)">展示</button><button class="'+(d[id]===2?'on':'')+'" onclick="togglePick('+i+',2)">★ 精选</button>':d[id]===2?'<b>★</b>':'')+'</div></article>').join('')
+grid.innerHTML=shown.map(({id,title},i)=>'<article class="'+(local?'local':'')+'"><img loading="lazy" src="'+(local?'':'thumb/')+id+'.jpg" alt="'+title+'" onclick="openPic('+i+')"><div class="row"><b>'+id+'</b><strong>'+title+'</strong>'+(local?'<button class="'+(d[id]===2?'on':'')+'" onclick="togglePick('+i+',2)">★ 精选</button>':d[id]===2?'<b>★</b>':'')+'</div></article>').join('')
 if(!shown.length)grid.textContent='暂时没有作品'
 if(prev)pos=Math.max(0,shown.findIndex(x=>x.id===prev))
 }
 async function load(){let r=await fetch(local?'/data':'list.json',{cache:'no-store'}),data=await r.json();if(local&&list.length===data.list.length&&list.length)return;if(busy)return;list=local?data.list:data;d=local?data.draft:Object.fromEntries(list.map(x=>[x.id,x.star?2:1]));paint()}
 async function post(route){busy=true;try{let r=await fetch('/'+route,{method:'POST',headers:{'X-Gallery':'1'},body:JSON.stringify(d)});if(!r.ok)throw Error()}finally{busy=false}}
-async function togglePick(i,v){if(busy)return;let id=shown[i].id,old={...d};if(v===1&&d[id])delete d[id];else d[id]=d[id]===2?1:v;paint();try{await post('draft');msg.textContent='草稿已保存'}catch{d=old;paint();msg.textContent='保存失败，请重试'}}
-tabs[3].onclick=async()=>{if(busy||!Object.keys(d).length||!confirm('将这 '+Object.keys(d).length+' 张公开到 GitHub 主页，未勾选的作品会从画廊撤下。确认发布？'))return;msg.textContent='正在发布…';try{await post('publish');msg.textContent='已提交，等待网站更新'}catch{msg.textContent='发布失败，草稿仍在'}}
-for(let i=0;i<3;i++)tabs[i].onclick=()=>{tabs[mode].classList.remove('on');mode=i;tabs[i].classList.add('on');paint();scrollTo(0,0)}
+async function togglePick(i,v){if(busy)return;let id=shown[i].id,old={...d};d[id]=d[id]===2?1:2;paint();try{await post('draft');msg.textContent='草稿已保存'}catch{d=old;paint();msg.textContent='保存失败，请重试'}}
+tabs[2].onclick=async()=>{if(busy||!confirm('同步全部高清作品及精选标记到公开主页？'))return;msg.textContent='正在发布…';try{await post('publish');msg.textContent='已提交，等待网站更新'}catch{msg.textContent='发布失败，草稿仍在'}}
+for(let i=0;i<2;i++)tabs[i].onclick=()=>{tabs[mode].classList.remove('on');mode=i;tabs[i].classList.add('on');paint();scrollTo(0,0)}
 function openPic(i){pos=(i+shown.length)%shown.length;let x=shown[pos];$('dialog img').src=$('footer a').href=x.id+(local?'.png':'.jpg');$('footer span').textContent=x.id+'　'+x.title;if(!box.open)box.showModal()}
 let controls=document.querySelectorAll('footer button');controls[0].onclick=()=>openPic(pos-1);controls[1].onclick=()=>openPic(pos+1);controls[2].onclick=$('dialog img').onclick=()=>box.close();document.onkeydown=e=>{if(box.open&&e.key.startsWith('Arrow'))openPic(pos+(e.key==='ArrowLeft'?-1:1))}
 load().catch(()=>msg.textContent='暂时无法读取画廊，请刷新');if(local)setInterval(()=>load().catch(()=>{}),15000)
 </script></html>
+

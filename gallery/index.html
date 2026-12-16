@@ -13,7 +13,7 @@ if(local){$('#desc').textContent='高清作品自动收录。点星标选择精�
 function paint(){
 let prev=box.open?shown[pos]?.id:null
 shown=list.filter(x=>mode===0||d[x.id]>= (mode===1?2:1)).sort((a,b)=>(d[b.id]===2)-(d[a.id]===2))
-tabs[0].textContent='全部 '+list.length;tabs[1].textContent='★ 精选 '+Object.values(d).filter(v=>v===2).length;tabs[2].textContent='待展示 '+Object.keys(d).length
+tabs[0].textContent='全部 '+list.length;tabs[1].textContent='★ 精选 '+Object.values(d).filter(v=>v===2).length
 grid.innerHTML=shown.map(({id,title},i)=>'<article class="'+(local?'local':'')+'"><img loading="lazy" src="'+(local?'':'thumb/')+id+'.jpg" alt="'+title+'" onclick="openPic('+i+')"><div class="row"><b>'+id+'</b><strong>'+title+'</strong>'+(local?'<button class="'+(d[id]===2?'on':'')+'" onclick="togglePick('+i+',2)">★ 精选</button>':d[id]===2?'<b>★</b>':'')+'</div></article>').join('')
 if(!shown.length)grid.textContent='暂时没有作品'
 if(prev)pos=Math.max(0,shown.findIndex(x=>x.id===prev))
@@ -27,4 +27,5 @@ function openPic(i){pos=(i+shown.length)%shown.length;let x=shown[pos];$('dialog
 let controls=document.querySelectorAll('footer button');controls[0].onclick=()=>openPic(pos-1);controls[1].onclick=()=>openPic(pos+1);controls[2].onclick=$('dialog img').onclick=()=>box.close();document.onkeydown=e=>{if(box.open&&e.key.startsWith('Arrow'))openPic(pos+(e.key==='ArrowLeft'?-1:1))}
 load().catch(()=>msg.textContent='暂时无法读取画廊，请刷新');if(local)setInterval(()=>load().catch(()=>{}),15000)
 </script></html>
+
 

@@ -9,22 +9,25 @@
 <script>
 const $=s=>document.querySelector(s),local=location.origin==='http://127.0.0.1:19216',grid=$('main'),box=$('dialog'),tabs=document.querySelectorAll('nav button'),msg=$('#msg')
 let list=[],d={},shown=[],mode=0,pos=0,busy=false
-if(local){$('#desc').textContent='高清作品自动收录。点星标选择精选，再同步到主页。';$('#back').href='https://arce-star.github.io/gallery/';$('#back').textContent='← 查看公开画廊';tabs[2].hidden=false}
+if(local){$('#desc').textContent='加入或取消精选后，点「同步到主页」发布修改。';$('#back').href='https://arce-star.github.io/gallery/';$('#back').textContent='← 查看公开画廊';tabs[2].hidden=false}
+function label(id){return d[id]===2?'★ 取消精选':'☆ 加入精选'}
 function paint(){
 let prev=box.open?shown[pos]?.id:null
 shown=list.filter(x=>mode===0||d[x.id]>= (mode===1?2:1)).sort((a,b)=>(d[b.id]===2)-(d[a.id]===2))
 tabs[0].textContent='全部 '+list.length;tabs[1].textContent='★ 精选 '+Object.values(d).filter(v=>v===2).length
-grid.innerHTML=shown.map(({id,title},i)=>'<article class="'+(local?'local':'')+'"><img loading="lazy" src="'+(local?'':'thumb/')+id+'.jpg" alt="'+title+'" onclick="openPic('+i+')"><div class="row"><b>'+id+'</b><strong>'+title+'</strong>'+(local?'<button class="'+(d[id]===2?'on':'')+'" onclick="togglePick('+i+',2)">★ 精选</button>':d[id]===2?'<b>★</b>':'')+'</div></article>').join('')
+grid.innerHTML=shown.map(({id,title},i)=>'<article class="'+(local?'local':'')+'"><img loading="lazy" src="'+(local?'':'thumb/')+id+'.jpg" alt="'+title+'" onclick="openPic('+i+')"><div class="row"><b>'+id+'</b><strong>'+title+'</strong>'+(local?'<button class="'+(d[id]===2?'on':'')+'" onclick="togglePick('+i+',2)">'+label(id)+'</button>':d[id]===2?'<b>★</b>':'')+'</div></article>').join('')
 if(!shown.length)grid.textContent='暂时没有作品'
-if(prev)pos=Math.max(0,shown.findIndex(x=>x.id===prev))
+if(prev){if(!shown.length)box.close();else{let i=shown.findIndex(x=>x.id===prev);openPic(i<0?Math.min(pos,shown.length-1):i)}}
 }
-async function load(){let r=await fetch(local?'/data':'list.json',{cache:'no-store'}),data=await r.json();if(local&&list.length===data.list.length&&list.length)return;if(busy)return;list=local?data.list:data;d=local?data.draft:Object.fromEntries(list.map(x=>[x.id,x.star?2:1]));paint()}
+async function load(){let r=await fetch(local?'/data':'list.json?v='+Date.now(),{cache:'no-store'}),data=await r.json();if(local&&list.length===data.list.length&&JSON.stringify(d)===JSON.stringify(data.draft))return;if(busy)return;list=local?data.list:data;d=local?data.draft:Object.fromEntries(list.map(x=>[x.id,x.star?2:1]));paint()}
 async function post(route){busy=true;try{let r=await fetch('/'+route,{method:'POST',headers:{'X-Gallery':'1'},body:JSON.stringify(d)});if(!r.ok)throw Error()}finally{busy=false}}
-async function togglePick(i,v){if(busy)return;let id=shown[i].id,old={...d};d[id]=d[id]===2?1:2;paint();try{await post('draft');msg.textContent='草稿已保存'}catch{d=old;paint();msg.textContent='保存失败，请重试'}}
-tabs[2].onclick=async()=>{if(busy||!confirm('同步全部高清作品及精选标记到公开主页？'))return;msg.textContent='正在发布…';try{await post('publish');msg.textContent='已提交，等待网站更新'}catch{msg.textContent='发布失败，草稿仍在'}}
+async function togglePick(i,v){if(busy)return;let id=shown[i].id,old={...d};d[id]=d[id]===2?1:2;paint();try{await post('draft');msg.textContent=(d[id]===2?'已加入精选':'已取消精选')+' · 待同步';tabs[2].classList.add('on')}catch{d=old;paint();msg.textContent='保存失败，请重试'}}
+tabs[2].onclick=async()=>{if(busy||!confirm('同步全部高清作品及精选标记到公开主页？'))return;msg.textContent='正在发布…';try{await post('publish');msg.textContent='已提交，等待网站更新';tabs[2].classList.remove('on')}catch{msg.textContent='发布失败，草稿仍在'}}
 for(let i=0;i<2;i++)tabs[i].onclick=()=>{tabs[mode].classList.remove('on');mode=i;tabs[i].classList.add('on');paint();scrollTo(0,0)}
-function openPic(i){pos=(i+shown.length)%shown.length;let x=shown[pos];$('dialog img').src=$('footer a').href=x.id+(local?'.png':'.jpg');$('footer span').textContent=x.id+'　'+x.title;if(!box.open)box.showModal()}
+function openPic(i){pos=(i+shown.length)%shown.length;let x=shown[pos];$('dialog img').src=$('footer a').href=x.id+(local?'.png':'.jpg');$('footer span').textContent=x.id+'　'+x.title;if(local)star.textContent=label(x.id);if(!box.open)box.showModal()}
 let controls=document.querySelectorAll('footer button');controls[0].onclick=()=>openPic(pos-1);controls[1].onclick=()=>openPic(pos+1);controls[2].onclick=$('dialog img').onclick=()=>box.close();document.onkeydown=e=>{if(box.open&&e.key.startsWith('Arrow'))openPic(pos+(e.key==='ArrowLeft'?-1:1))}
+const star=document.createElement('button')
+if(local){$('footer').append(star);star.onclick=()=>togglePick(pos,2)}
 load().catch(()=>msg.textContent='暂时无法读取画廊，请刷新');if(local)setInterval(()=>load().catch(()=>{}),15000)
 </script></html>
 

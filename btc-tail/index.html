@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Tailwatch · BTC 尾盘模拟</title>
+<meta name="description" content="BTC 5 分钟和 15 分钟预测市场的六个独立模拟账户、盘口、交易与模型信号。">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script src="stream.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="../" aria-label="返回个人主页"><img src="mark.svg" alt="">Tailwatch</a>
+<nav><a href="#overview" class="on">总览</a><a href="#activity" data-view="trades">交易记录</a><a href="#activity" data-view="signals">信号雷达</a></nav>
+<div class="push"></div>
+<button id="sync" title="查看同步状态"><i class="dot"></i><span>读取数据</span> <span class="down">⌄</span></button>
+<a class="home" href="../">个人主页 ↗</a>
+</div></header>
+<main id="overview">
+<div class="title"><h1><span class="coin">₿</span>BTC 尾盘<span class="tag">模拟交易</span></h1><div class="right"><span id="update"></span><button id="refresh" title="刷新账户数据" aria-label="刷新账户数据">↻</button></div></div>
+<div id="warning" role="status" hidden></div>
+<section class="hero">
+<div class="card chart">
+<div class="row"><div class="label" id="metric">累计净盈亏</div>
+<div class="range" id="range"><button data-h="1">1H</button><button data-h="6">6H</button><button data-h="24">1D</button><button data-h="168">1W</button><button data-h="0" class="active">全部</button></div></div>
+<div class="amount" id="amount">—</div>
+<div id="plot"></div><div class="row chartfoot"><span id="details">每个账户初始 200 USDC</span><button id="compare">对比全部</button></div>
+</div>
+<div class="card markets"><div class="row"><h2>实时盘口</h2><span id="stream" class="micro">连接中</span></div>
+<div id="books"></div>
+<div id="watch">等待盘口</div>
+<div class="row bottom"><a id="toSignal" href="#activity" data-view="signals">信号雷达 ↗</a><span id="upcoming">等待观察窗口</span></div>
+</div>
+</section>
+<section class="wallets"><div class="row"><h2>模拟账户 <em>6</em></h2><span class="micro">独立资金 · 点击查看账户</span></div>
+<div id="accounts"></div></section>
+<section class="card data" id="activity">
+<div class="tools"><div id="tabs"><button data-view="trades" class="active">交易记录</button><button data-view="signals">信号雷达</button></div>
+<div class="push"></div><select id="wallet" aria-label="筛选账户"><option value="-1">所有账户</option></select>
+<select id="filter" aria-label="筛选状态"></select><select id="duration" aria-label="筛选周期"><option value="0">所有周期</option><option value="5">5 分钟</option><option value="15">15 分钟</option></select></div>
+<div id="notice"></div>
+<div class="scroll"><table><thead id="thead"></thead><tbody id="body"></tbody></table></div>
+<div class="row pager"><span id="count"></span><div><button id="prev" aria-label="上一页">‹</button><span id="num"></span><button id="next" aria-label="下一页">›</button></div></div>
+</section>
+<footer>仅供研究 · 盘口来自 Polymarket · 模拟账户互相独立，不能合计收益 · 时间均为北京时间 <button id="info">数据说明</button></footer>
+</main>
+<dialog id="modal"><button id="close" aria-label="关闭">×</button><h2 id="modalTitle"></h2><div id="modalContent"></div></dialog>
+<noscript>请启用 JavaScript 查看最新模拟数据。</noscript>
+</body></html>

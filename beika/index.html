@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light">
+<title>米花町放映室 · 名侦探柯南选集与画册</title>
+<meta name="description" content="重温名侦探柯南的风雪山庄、三人交集与经典案件，翻阅 23 本主题画册，按集查找漫画和名场面。">
+<link rel="canonical" href="https://arce-star.github.io/beika/">
+<link rel="icon" href="../favicon.ico">
+<meta property="og:title" content="米花町放映室 · 名侦探柯南">
+<meta property="og:description" content="动画选集、海报画册、漫画书架与二创放映">
+<meta property="og:image" content="https://arce-star.github.io/assets/images/og-cover.png">
+<meta property="og:url" content="https://arce-star.github.io/beika/">
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="room.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div id="brandArea"><a id="homeLink" href="../" title="返回个人主页" aria-label="返回个人主页"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h5v-7h4v7h5V10"/></svg></a>
+<button id="brand" data-tab="tv" aria-label="米花町放映室首页"><svg viewBox="0 0 60 43" width="48" fill="none" aria-hidden="true"><path d="M27 16 9 6C3 3 3 9 4 17L2 32c0 6 5 5 9 3l17-9M33 16 51 6c6-3 6 3 5 11l2 15c0 6-5 5-9 3L32 26" fill="#ed4942" stroke="#ff8e73" stroke-width="1.2"/><path d="m25 20-14-6 8 8-8 7 14-5m10-4 14-6-8 8 8 7-14-5" fill="#9f2531"/><rect x="24" y="14" width="12" height="14" rx="4" fill="#ff6657" stroke="#842233" stroke-width="2"/></svg><span>米花町放映室</span></button></div>
+<nav id="tabs" aria-label="分区"></nav>
+<button class="favs" data-tab="fav"><i data-icon="heart"></i>我的收藏 <b id="fcount">0</b></button>
+</div></header>
+<div id="hero">
+<div class="back"></div><div class="heroSh"></div>
+<div class="wrap stage"><div class="cast" aria-hidden="true"><img class="ran" id="ran" alt=""><img class="ai" id="ai" alt=""><img class="conan" id="conan" alt=""></div>
+<div class="feature"><div class="gold kicker"><i data-icon="star"></i>名侦探柯南<span></span>主题放映计划</div><h1 id="heroTitle"></h1><p id="sub"></p><div class="cta"><button class="primary" data-do="route"><i data-icon="list"></i><span id="routeName"></span></button><button class="playNow" data-do="start"><i data-icon="play"></i><span id="startName"></span></button></div></div>
+<div class="desk"><button data-do="prevR" aria-label="上一条路线"><i data-icon="left"></i></button><span id="deck"></span><button data-do="nextR" aria-label="下一条路线"><i data-icon="right"></i></button></div>
+</div>
+</div>
+<main id="main" class="wrap">
+<div id="albumTab" hidden></div><section id="shelf" hidden></section><div id="topRow"><div class="titles"><h2 id="title"></h2><span id="num"></span></div>
+<div class="tools"><button id="myNotes" data-do="notes">我的评论</button><label class="search"><i data-icon="search"></i><input type="search" aria-label="搜索本分区" placeholder="搜片名、角色或集数" id="query"><button id="reset" data-do="reset" type="button" aria-label="清除搜索" hidden><i data-icon="x"></i></button></label><button id="sort" data-do="sort"></button></div></div>
+<div id="note"></div><div id="filters"></div><div id="notice"></div>
+<div id="grid"></div><div id="empty" hidden></div>
+</main>
+<footer><div class="wrap"><div>米花町放映室 <span>·</span> 青山刚昌原作 <span>·</span> 非官方爱好者导览</div><div><button data-do="sources">资料来源与使用说明</button><button data-do="up">回到顶部 ↑</button></div></div></footer>
+<dialog id="reader" aria-labelledby="bookheading"></dialog><dialog id="win" aria-labelledby="winTitle"></dialog><div role="status" id="toast"></div>
+<noscript>请在开启 JavaScript 的浏览器中打开片单。</noscript>
+</body>
+</html>

@@ -202,3 +202,10 @@ dialog{width:96%;border-radius:14px;max-height:92dvh}.inside{padding:17px}.popba
 #homeLink:hover,#homeLink:focus-visible{background:#ffffff1a;color:#ffdf9d}
 @media(max-width:900px){#brandArea{gap:8px}#homeLink{width:28px;height:28px}}
 @media(max-width:366px){#brand svg{display:none}#brandArea{gap:5px}.bar{gap:5px}}
+
+nav .fanNav{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#ffe0a3;text-decoration:none;font-size:15px;white-space:nowrap}
+nav .fanNav:hover{color:white}
+@media(min-width:901px){#tabs{gap:clamp(12px,2.2vw,36px)}}
+@media(max-width:1000px){#tabs{gap:13px}nav .fanNav{font-size:14px}#tabs svg{display:none}}
+@media(max-width:760px){#tabs{gap:8px}#tabs>*{font-size:13px;letter-spacing:0}}
+@media(max-width:390px){#tabs{gap:4px}#tabs>*{font-size:12px}}

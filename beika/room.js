@@ -60,7 +60,7 @@ const hearts=loadList('liked'),done=loadList('done');
 function save(){try{localStorage.setItem('beika_v1_liked',JSON.stringify([...hearts]));localStorage.setItem('beika_v1_done',JSON.stringify([...done]))}catch{toast('当前浏览器仅在本次打开期间保留记录')}}
 const heart=id=>`<button data-do="like" data-val="${id}" class="heart ${hearts.has(id)?'yes':''}" aria-label="${hearts.has(id)?'取消收藏':'收藏'}" aria-pressed="${hearts.has(id)}">${icon('heart',17)}</button>`;
 function toast(msg){const e=el('toast');e.textContent=msg;e.style.display='block';clearTimeout(timer);timer=setTimeout(()=>e.style.display='none',1650)}
-el('tabs').innerHTML=Object.keys(tabs).slice(0,4).map(k=>`<button data-tab="${k}">${icon(k,18)}${tabs[k]}</button>`).join('');
+el('tabs').innerHTML=Object.keys(tabs).slice(0,4).map(k=>`<button data-tab="${k}">${icon(k,18)}${tabs[k]}</button>`).join('')+'<a class="fanNav" href="fans.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v11h18V10M2 9l2-6h16l2 6q-2 4-5 1-2 3-5 0-3 3-5 0-3 3-5-1ZM9 21v-6h6v6"/></svg>同好街区</a>';
 $('.back').style.backgroundImage='url("'+D.pics['e1003.jpg']+'")';['ai','conan','ran'].forEach(k=>el(k).src=D.pics[(k==='ai'?'haibara':k)+'photo']);
 function feature(){
  const [h,p,r,g,ns]=routes[route];

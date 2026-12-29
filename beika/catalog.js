@@ -3782,11 +3782,11 @@ const D = {
    "tag": "特别篇",
    "tags": "柯哀",
    "desc": "蒸汽、火光和帽檐下的阴影，把灰原的两重身份放在一张画里。",
-   "fromsite": "TMS",
-   "source": "https://www.tms-e.co.jp/alltitles/conan/entry-25959.html",
+   "fromsite": "Cinema Today",
+   "source": "https://www.cinematoday.jp/movie/T0028389/photo",
    "photo": "t5img",
-   "orig": "https://www.tms-e.co.jp/media/002/202212/「名探偵コナン灰原哀物語」本ポスター_221222_115533.jpg",
-   "wh": "1553 × 2194"
+   "orig": "https://img.cinematoday.jp/a/T0028389/_size_2000x/_v_1674026592/flyers/01.jpg",
+   "wh": "2000 × 2824"
   },
   {
    "id": "a4",
@@ -3831,11 +3831,11 @@ const D = {
    "tag": "剧场版",
    "tags": "柯哀兰",
    "desc": "蓝天下的柯南与灰原并肩向前，留意左边一身橙衣的小兰。",
-   "fromsite": "ぴあ映画",
-   "source": "https://lp.p.pia.jp/article/news/261389/index.html",
+   "fromsite": "Cinema Today",
+   "source": "https://www.cinematoday.jp/movie/T0028292/photo",
    "photo": "pic1_1a",
-   "orig": "https://lp.p.pia.jp/shared/materials/d2caee66-a3da-42e4-8d32-1be04f87f8b8/origin.jpg",
-   "wh": "750 × 1061"
+   "orig": "https://img.cinematoday.jp/a/T0028292/_size_2000x/_v_1680846313/posters/2.jpg",
+   "wh": "1000 × 1414"
   },
   {
    "id": "a8",
@@ -3856,11 +3856,12 @@ const D = {
    "tag": "剧场版",
    "tags": "柯哀兰",
    "desc": "与明亮的同伴篇对看。两侧人物把目光压向海面上的两个人。",
-   "fromsite": "TMS",
-   "source": "https://www.tms-e.co.jp/alltitles/conan/entry-25960.html",
+   "fromsite": "Cinema Today",
+   "source": "https://www.cinematoday.jp/movie/T0028292/photo",
    "photo": "t4img",
-   "orig": "https://www.tms-e.co.jp/media/002/202306/132-1064-1A_0118実_CMYK.jpg",
-   "wh": "1640 × 2320"
+   "orig": "https://img.cinematoday.jp/a/T0028292/_size_2000x/_v_1680846313/posters/1.jpg",
+   "wh": "2000 × 2829",
+   "edition": "https://www.tms-e.co.jp/media/002/202306/132-1064-1A_0118実_CMYK.jpg"
   },
   {
    "id": "a10",
@@ -3868,11 +3869,11 @@ const D = {
    "tag": "特别篇",
    "tags": "柯哀兰",
    "desc": "两种身份与游乐园的夜色重叠，右上方已经出现了那顶黑帽子。",
-   "fromsite": "TMS",
-   "source": "https://www.tms-e.co.jp/alltitles/conan/entry-087202.html",
+   "fromsite": "Cinema Today",
+   "source": "https://www.cinematoday.jp/news/N0117966",
    "photo": "p6_4a",
-   "orig": "https://www.tms-e.co.jp/media/002/202108/エピソード“ONE”_小さくなった名探偵_220309_114820.jpg",
-   "wh": "606 × 854"
+   "orig": "https://img.cinematoday.jp/a/1YUgw6KuCn8g/_size_2000x/_v_1597339173/main.jpg",
+   "wh": "2000 × 2811"
   },
   {
    "id": "a11",
@@ -3978,11 +3979,11 @@ const D = {
    "tag": "特别篇",
    "tags": "柯哀兰",
    "desc": "光线从中间落下，灰原与小兰分列柯南两侧。适合和《蓝色古堡》一起收藏。",
-   "fromsite": "TMS",
-   "source": "https://www.tms-e.co.jp/alltitles/conan/entry-087201.html",
+   "fromsite": "Cinema Today",
+   "source": "https://www.cinematoday.jp/news/N0066819",
    "photo": "t17img",
-   "orig": "https://www.tms-e.co.jp/media/002/202108/江戸川コナン失踪事件_史上最悪の二日間_220309_112636.jpg",
-   "wh": "590 × 852"
+   "orig": "https://img.cinematoday.jp/a/8Lj95_z6oyZ_/_size_2000x/_v_1414032900/main.jpg",
+   "wh": "2000 × 2831"
   },
   {
    "id": "a20",
@@ -3990,11 +3991,11 @@ const D = {
    "tag": "剧场版",
    "tags": "柯兰哀",
    "desc": "雪山天文台、冷蓝阴影和正中的橙色闪光，画面像被光劈开。",
-   "fromsite": "TMS",
-   "source": "https://www.tms-e.co.jp/alltitles/conan/entry-26118.html",
+   "fromsite": "Cinema Today",
+   "source": "https://www.cinematoday.jp/movie/T0030549/photo",
    "photo": "t2img",
-   "orig": "https://www.tms-e.co.jp/media/002/202504/122-013550-1A_RGB.jpg",
-   "wh": "1640 × 2320"
+   "orig": "https://img.cinematoday.jp/a/T0030549/_size_2000x/_v_1745387842/posters/1.jpg",
+   "wh": "2000 × 2829"
   },
   {
    "id": "a21",
@@ -4027,11 +4028,11 @@ const D = {
    "tag": "剧场版",
    "tags": "柯兰",
    "desc": "赤红的线条围住柯南放大的眼睛，缩略图就能认出来。",
-   "fromsite": "TMS",
-   "source": "https://www.tms-e.co.jp/alltitles/conan/000302.html",
+   "fromsite": "Cinema Today",
+   "source": "https://www.cinematoday.jp/movie/T0024818/photo",
    "photo": "t10img",
-   "orig": "https://www.tms-e.co.jp/media/002/202102/緋色の弾丸・新ビジュアル_210224_155450_1.png",
-   "wh": "624 × 890"
+   "orig": "https://img.cinematoday.jp/a/T0024818/_size_2000x/_v_1615520263/posters/1.jpg",
+   "wh": "2000 × 2829"
   },
   {
    "id": "a24",
@@ -4546,13 +4547,14 @@ const D = {
    "tag": "青山手绘",
    "tags": "柯",
    "desc": "从枫叶下的和叶看向画面底部，能找到正在奔跑的柯南。",
-   "fromsite": "Detective Conan Wiki",
-   "source": "https://www.detectiveconanworld.com/wiki/The_Crimson_Love_Letter/Gallery",
+   "fromsite": "Cinema Today",
+   "source": "https://www.cinematoday.jp/news/N0087900",
    "photo": "k21x0",
-   "orig": "https://www.detectiveconanworld.com/wiki/images/5/58/M21_Poster_Gosho_Aoyama.jpg",
-   "wh": "423 × 599",
+   "orig": "https://img.cinematoday.jp/a/qiDp4m94-SDP/_size_2000x/_v_1480420767/main.jpg",
+   "wh": "800 × 1107",
    "series": "M21 · 唐红的恋歌",
-   "mid": 21
+   "mid": 21,
+   "edition": "https://www.detectiveconanworld.com/wiki/images/5/58/M21_Poster_Gosho_Aoyama.jpg"
   },
   {
    "id": "p_k22x0",
@@ -5110,8 +5112,8 @@ const D = {
    "fromsite": "名侦探柯南咖啡厅",
    "source": "https://prtimes.jp/main/html/rd/p/000000363.000012194.html",
    "photo": "xbc2_0",
-   "orig": "https://prtimes.jp/i/12194/363/resize/d12194-363-483693-0.jpg",
-   "wh": "650 × 366",
+   "orig": "https://prtimes.jp/i/12194/363/origin/d12194-363-483693-0.jpg",
+   "wh": "1280 × 720",
    "series": "",
    "mid": null
   },

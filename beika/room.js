@@ -53,7 +53,7 @@ const maps={tv,art,vid,manga,film:films},all=Object.values(maps).flat(),byID=Obj
 const byN=n=>byID['tv'+n], packs=['1–8','9–16','17–24','25–32','33–40','41–48','49–56','57–64','65–72','73–80','81–88','89–95','96–98','99+'];
 const pack=v=>packs.find(p=>{const [a,b]=p.split('–');return p==='99+'?v>=99:v>=+a&&v<=+b});
 const free=s=>s.manga.ch.every(y=>!y.locked);
-const ids={tv:['全部','风雪山庄','封闭空间','雪景番外','三人交集','灰原哀','小兰','柯南推理','未看','写过评论','剧场加映'],art:['全部','柯南','灰原哀','小兰','新一','剧场版','特别篇','活动画','本次新增','纪念插画','拼图插画','卡牌插画','单行本封面','解谜海报','影碟封绘','电影剧照','青山手绘','无字版','设定稿','概念图','杂志插画','特别海报','画集封面','书影','立绘','预告画'],vid:['全部','鬼畜配音','轻松搞笑','人物混剪','高燃踩点','案件回顾','柯南','灰原哀','小兰'],manga:['全部','优先读','整案可试读','风雪山庄','封闭空间','灰原哀','小兰','三人交集'],fav:['全部',...Object.values(tabs).slice(0,4),'剧场加映']};
+const ids={tv:['全部','风雪山庄','封闭空间','雪景番外','三人交集','灰原哀','小兰','柯南推理','未看','写过评论','剧场加映'],art:['全部','长边 ≥ 1500px','柯南','灰原哀','小兰','新一','剧场版','特别篇','活动画','本次新增','纪念插画','拼图插画','卡牌插画','单行本封面','解谜海报','影碟封绘','电影剧照','青山手绘','无字版','设定稿','概念图','杂志插画','特别海报','画集封面','书影','立绘','预告画'],vid:['全部','鬼畜配音','轻松搞笑','人物混剪','高燃踩点','案件回顾','柯南','灰原哀','小兰'],manga:['全部','优先读','整案可试读','风雪山庄','封闭空间','灰原哀','小兰','三人交集'],fav:['全部',...Object.values(tabs).slice(0,4),'剧场加映']};
 let current='tv',typeFilter='全部',group='',reverse=false,q='',route=0,subset=[],modalIds=[],active='',crumbs=[],timer;
 const loadList=k=>{try{return new Set(JSON.parse(localStorage.getItem('beika_v1_'+k)||'[]').filter(id=>byID[id]))}catch{return new Set}};
 const hearts=loadList('liked'),done=loadList('done');
@@ -99,6 +99,7 @@ function passes(s){
    else if(!range(n,s.jp)&&!range(n,s.cn)&&!(s.type==='film'?s.n===n:s.type!=='tv'&&text.includes(raw)))return false;
   }else if(!q.toLowerCase().split(/\s+/).every(str=>text.includes(str)))return false
  }
+ if(f==='长边 ≥ 1500px')return Math.max(...s.wh.split(' × ').map(Number))>=1500;
  if(f==='本次新增')return s.id.startsWith('g3_');if(f==='青山手绘'&&s.photo==='w33x0')return true;if(f==='全部')return true;
  if(f==='剧场加映')return s.type==='film';
  if(f==='写过评论')return notesFor(s.id).length>0;
@@ -174,7 +175,7 @@ function setlist(ids,id){
  const foot=stepBar();
  if(s.type==='art'){
   const film=films.find(f=>f.n===s.mid||f.photo===s.photo||(f.n===26&&s.title.startsWith('黑铁的鱼影')));
-  pop(topbar(s.fromsite+' · '+s.wh,id)+img(s.photo,s.title,'lightpic '+(s.tag==='立绘'?'png':''))+`<div class="artInfo"><div><h2 id="winTitle">${s.title}</h2><p>${s.series?esc(s.series)+'　':''}${s.desc}</p></div><div class="row">${s.trial?ext(s.trial,'官方试读 ↗'):''}${film?more(film.id,'看 M'+film.n+' 正片'):''}${btn('download',icon('save',15)+'保存图片','',s.id)}${ext(s.orig,'原图 ↗')}${ext(s.source,'来源 ↗')}</div></div>`+foot,'light')
+  pop(topbar(s.fromsite+' · '+s.wh,id)+img(s.photo,s.title,'lightpic '+(s.tag==='立绘'?'png':''))+`<div class="artInfo"><div><h2 id="winTitle">${s.title}</h2><p>${s.series?esc(s.series)+'　':''}${s.desc}</p></div><div class="row">${s.trial?ext(s.trial,'官方试读 ↗'):''}${film?more(film.id,'看 M'+film.n+' 正片'):''}${btn('download',icon('save',15)+'保存图片','',s.id)}${s.edition?ext(s.edition,'旧版海报 ↗'):''}${ext(s.orig,'原图 ↗')}${ext(s.source,'来源 ↗')}</div></div>`+foot,'light')
   return;
  }
  if(s.type==='film'){
@@ -222,7 +223,7 @@ function sources(){
  <div class="ref">${ext('https://www.ytv.co.jp/conan/archive/','读卖电视台事件档案 ↗')}${ext(listurl,'柯南百科集号表 ↗')}${ext('https://www.bilibili.com/bangumi/media/md28228775','B 站番剧 ↗')}${ext('https://www.detectiveconanworld.com/wiki/Anime','剧照与剧情索引 ↗')}</div>
  <h4>原作 · 38 个篇章，涉及 47 卷</h4><p>File 为连续话数。逐话入口按哔哩哔哩漫画简中目录配对，书封和日文书目来自小学馆。这里只展示有入选篇章的卷段。可试读标记来自目录，权限可能变化。这里未收录整卷漫画文件。</p>
  <div class="ref">${ext(catalogue,'哔哩哔哩漫画 ↗')}${ext('https://www.conanpedia.com/zh-hans/名侦探柯南原作漫画/单行本','单行本索引 ↗')}${ext('https://www.detectiveconanworld.com/wiki/Manga','卷号与 ISBN ↗')}${ext('https://websunday.net/work/720/','少年 Sunday ↗')}</div>
- <h4>图片与二创</h4><p>海报、宣传画和剧照版权归青山刚昌、小学馆、读卖电视台、TMS、制作委员会等相应权利人。图册逐张标明出处和原始尺寸，站内图片为压缩预览。视频以作者发布页为准，片单短标题方便查找，点开可见原题。B 站 18 条，YouTube 12 条，未内嵌影音。</p>
+ <h4>图片与二创</h4><p>海报、宣传画和剧照版权归青山刚昌、小学馆、读卖电视台、TMS、制作委员会等相应权利人。图册标明出处与站内大图的实际像素。列表使用预览图，翻页和保存使用大图。部分剧场版采用同一构图的新版宣传图，旧版链接保留在图片详情中。视频以作者发布页为准，片单短标题方便查找，点开可见原题。B 站 18 条，YouTube 12 条，未内嵌影音。</p>
  <div class="ref">${ext('https://www.ytv.co.jp/conan/character/','人物立绘 ↗')}${ext('https://www.tms-e.co.jp/alltitles/conan/','TMS 作品库 ↗')}${ext('https://www.detectiveconanworld.com/wiki/Movies','历代剧场版 ↗')}</div>
  <h4>画册与评论</h4><p>主题画册为个人选编，画页用中文另拟标题。同一张图可能出现在不同画册中。点击「选页」或按 G 查看缩略图，用左右方向键翻页。画页上的爱心可将图片加入「收藏成册」。出版社的原版画集可从试读区打开。图片详情内有来源和原图链接。每个案件、分集或剧场版都能添加多条个人评论。新评论草稿自动保存，编辑旧评论时请点保存修改。导出备份使用 JSON 格式，可以再导入。导出文字方便直接阅读。</p><h4>浏览与保存</h4><p>图片随翻阅加载。外部播放、漫画、作者页和原图需要联网，并可能受会员、地区或登录限制。评论、收藏与进度仅保存在当前浏览器，清除网站数据会丢失记录。详情按 ← → 翻页，Esc 关闭。</p></div>`)
 }
@@ -395,7 +396,7 @@ function paintBook(){
  <div class="folioactions">${btn('browsePages',icon('list',17)+' 选页','pageBrowse')}${isZoom?btn('returnRead','回到画册','folioMode'):wide.matches?btn('mode',one?'双页阅读':'单页阅读','folioMode'):''}${document.fullscreenEnabled?bookControl('fullBook',document.fullscreenElement?'退出全屏':'全屏阅读','expand'):''}${bookControl('shutBook','合上画册','x')}</div></div>`;
  const page=(s,n)=>`<div class="leaf"><button class="plate" data-do="zoomPic" data-val="${n}" aria-label="放大${esc(s.title)}">${img(s.photo,s.title)}</button><div class="legend"><div class="pageinfo"><small>${esc(s.series||s.tag)}</small><h3>${esc(s.title)}</h3></div><div class="row">${heart(s.id)}${btn('download',icon('save',17)+'<span class="sr">保存图片</span>','folioSave',s.id)}</div></div><div class="pageno">${String(n+1).padStart(2,'0')}</div></div>`;
  const y=opened.pages[here];
- const content=isZoom?`<div class="magnified"><div class="panarea"><button data-do="panZoom" title="再点一下，放大看细节" class="panButton">${img(y.photo,y.title)}</button></div><div class="magnote"><div><strong>${esc(y.title)}</strong><p>${esc(y.desc)}</p></div><div class="row">${heart(y.id)}${btn('download',icon('save',16)+' 保存','',y.id)}${y.trial?ext(y.trial,'试读 ↗'):''}${ext(y.orig,'原图 ↗')}${ext(y.source,'出处 ↗')}</div></div></div>`:
+ const content=isZoom?`<div class="magnified"><div class="panarea"><button data-do="panZoom" title="再点一下，放大看细节" class="panButton">${img(y.photo,y.title)}</button></div><div class="magnote"><div><strong>${esc(y.title)}</strong> <small class="pixelSize">${esc(y.wh)} px</small><p>${esc(y.desc)}</p></div><div class="row">${heart(y.id)}${btn('download',icon('save',16)+' 保存','',y.id)}${y.trial?ext(y.trial,'试读 ↗'):''}${ext(y.orig,'原图 ↗')}${ext(y.source,'出处 ↗')}</div></div></div>`:
  `<div class="spread ${pageSpan.length===1?'one':''}">${pageSpan.map((x,i)=>page(x,leaf+i)).join('')}</div>`;
  const endNo=Math.min(len,leaf+mode);
  reader.innerHTML=head+content+`<div class="foliobar"><button data-do="previousSheet" aria-label="上一页" ${here===0?'disabled':''}>${icon('left',19)}<span>上一页</span></button><div class="folioProgress"><div class="jump"><label for="jumpTo">${isZoom||pageSpan.length===1?here+1:(leaf+1)+'–'+endNo} / ${len} 页　⌄</label><select id="jumpTo" aria-label="跳转画页">${opened.pages.map((s,n)=>`<option value="${n}" ${n===here?'selected':''}>${n+1} · ${esc(s.title)}</option>`).join('')}</select></div><input id="rangeTo" type="range" min="1" max="${len}" value="${here+1}" aria-label="画册进度"></div><button data-do="nextSheet" aria-label="下一页" ${(isZoom?here===len-1:endNo===len)?'disabled':''}><span>下一页</span>${icon('right',19)}</button></div>`;
@@ -439,7 +440,19 @@ document.addEventListener('click',e=>{
  case 'shutBook':shut();break;
  case 'mode':single=!single;paintBook();break;
  case 'zoomPic':leaf=zoomPage=+v;paintBook();break;
- case 'panZoom':b.classList.toggle('enlarged');break;
+ case 'panZoom':{
+  const area=b.parentElement, pic=b.querySelector('img');
+  if(!pic.naturalWidth)break;
+  const large=b.classList.toggle('enlarged');
+  b.title=large?'还原大小':'再点一下，放大看细节';
+  if(large){
+   const wide=pic.naturalWidth, high=pic.naturalHeight;
+   const fit=Math.min(1,area.clientWidth/wide,area.clientHeight/high);
+   b.style.setProperty('--viewWidth', Math.round(wide*Math.max(1,fit*1.25))+'px');
+   area.scrollTo((area.scrollWidth-area.clientWidth)/2,(area.scrollHeight-area.clientHeight)/2);
+  }else area.scrollTo(0,0);
+  break;
+ }
  case 'returnRead':leaf=zoomPage;zoomPage=null;paintBook();break;
  case 'fullBook':fullByBook=!document.fullscreenElement;(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).then(()=>{if(reader.open)paintBook()}).catch(()=>{});break;
  case 'previousSheet':turnPage(-1);break;

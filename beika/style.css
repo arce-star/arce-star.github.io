@@ -145,7 +145,9 @@ dialog{width:96%;border-radius:14px;max-height:92dvh}.inside{padding:17px}.popba
 .pageno{position:absolute;bottom:19px;font:italic 19px Georgia,serif;color:#866e4d}
 .foliobar{min-height:56px;flex:none}.foliobar button{height:42px;min-width:44px}.foliobar button:disabled{opacity:.3;cursor:default}
 .folioProgress{width:min(60%,630px);justify-content:center}.jump{position:relative;flex:none;font-size:13px}.jump select{position:absolute;inset:0;max-width:100%;cursor:pointer;opacity:0}.jump:focus-within{outline:2px solid var(--accent)}#rangeTo{accent-color:var(--accent);flex:1;min-width:40px;cursor:pointer}
-.magnified{flex-direction:column}.panarea{flex:1;min-height:0;overflow:auto;background:#081522;overscroll-behavior:contain}.panButton{height:100%;width:100%;display:block;cursor:zoom-in}.panButton img{height:100%;object-fit:contain}.panButton.enlarged{width:max(170%,950px);height:auto;cursor:zoom-out}.panButton.enlarged img{height:auto}
+.magnified{flex-direction:column}.panarea{flex:1;min-height:0;overflow:auto;background:#081522;overscroll-behavior:contain}.panButton{height:100%;width:100%;display:block;cursor:zoom-in}.panButton img{height:100%;object-fit:contain}.panButton.enlarged{width:var(--viewWidth);height:auto;min-height:100%;margin:auto;cursor:zoom-out}.panButton.enlarged img{height:auto;width:100%}
+.plate img,.panButton:not(.enlarged) img,.lightpic{object-fit:scale-down}
+.pixelSize{display:inline-block;font-size:12px;color:#bbccdc;font-variant-numeric:tabular-nums;margin-left:5px}
 .magnote{padding-top:13px}.magnote p{color:#d3dfeb;font-size:13px}.magnote .row{font-size:13px;gap:13px}
 @media(max-width:1230px){.bookshelf{grid-template-columns:repeat(2,minmax(0,1fr))}.vcover{max-width:156px}.pressgrid article{gap:20px;padding:19px}}
 @media(max-width:940px){.volume{padding:17px;gap:18px}.pressgrid{grid-template-columns:1fr}.pressbook{max-width:145px}.booktabs button{padding:8px 11px;font-size:14px}.pressgrid article{grid-template-columns:150px 1fr}.randomBook{font-size:13px}.magnote{align-items:flex-start;flex-direction:column;gap:6px}}
